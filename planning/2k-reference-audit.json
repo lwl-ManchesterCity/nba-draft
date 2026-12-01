@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-12-01",
+  "note": "第三方 2K Ratings 页面记录游戏投射能力；不同阵容版本不等于本项目所选赛季的实测能力，现役版本可能更新。",
+  "references": [
+    {
+      "player": "Michael Jordan",
+      "dataSeason": "1987-88",
+      "game": "NBA 2K27",
+      "roster": "1988-89 Chicago Bulls",
+      "threePoint": 70,
+      "url": "https://www.2kratings.com/michael-jordan-1988-89-chicago-bulls"
+    },
+    {
+      "player": "Chris Webber",
+      "dataSeason": "2000-01",
+      "game": "NBA 2K27",
+      "roster": "2001-02 Sacramento Kings",
+      "threePoint": 70,
+      "url": "https://www.2kratings.com/chris-webber-2001-02-sacramento-kings"
+    },
+    {
+      "player": "Karl Malone",
+      "dataSeason": "1996-97",
+      "game": "NBA 2K27",
+      "roster": "All-Time Utah Jazz",
+      "threePoint": 80,
+      "url": "https://www.2kratings.com/karl-malone-all-time-utah-jazz"
+    },
+    {
+      "player": "Isaiah Hartenstein",
+      "dataSeason": "2024-25",
+      "game": "NBA 2K27",
+      "roster": "Current Oklahoma City Thunder",
+      "threePoint": 55,
+      "url": "https://www.2kratings.com/isaiah-hartenstein"
+    },
+    {
+      "player": "Wilt Chamberlain",
+      "dataSeason": "1961-62",
+      "game": "NBA 2K27",
+      "roster": "1970-71 Los Angeles Lakers",
+      "threePoint": 25,
+      "url": "https://www.2kratings.com/wilt-chamberlain-1970-71-los-angeles-lakers"
+    },
+    {
+      "player": "Stephen Curry",
+      "dataSeason": "2015-16",
+      "game": "NBA 2K27",
+      "roster": "2015-16 Golden State Warriors",
+      "threePoint": 99,
+      "url": "https://www.2kratings.com/stephen-curry-2015-16-golden-state-warriors"
+    }
+  ]
+}

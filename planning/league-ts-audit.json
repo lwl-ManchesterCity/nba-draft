@@ -1,0 +1,436 @@
+{
+  "description": "NBA 常规赛联盟真实命中率，按赛季汇总，不是球员均值；数值保留来源精度三位小数",
+  "source": "https://github.com/gtkacz/nba_efficiency/blob/main/league_averages.csv",
+  "crosscheck": "https://www.basketball-reference.com/leagues/NBA_stats_totals.html",
+  "note": "42 个代表赛季已核对：1961–62 至 2009–10 与球队赛季总计计算结果一致；2010–11 至 2023–24 与 NBA 逐场球队总计计算结果一致；2024–25 和 2025–26 使用完整赛季总计。",
+  "seasonTs": {
+    "1961-62": 0.479,
+    "1965-66": 0.487,
+    "1971-72": 0.504,
+    "1979-80": 0.531,
+    "1980-81": 0.534,
+    "1981-82": 0.539,
+    "1984-85": 0.543,
+    "1985-86": 0.541,
+    "1986-87": 0.538,
+    "1987-88": 0.538,
+    "1989-90": 0.537,
+    "1991-92": 0.531,
+    "1992-93": 0.536,
+    "1993-94": 0.528,
+    "1994-95": 0.543,
+    "1995-96": 0.542,
+    "1996-97": 0.536,
+    "1999-00": 0.523,
+    "2000-01": 0.518,
+    "2001-02": 0.52,
+    "2002-03": 0.519,
+    "2003-04": 0.516,
+    "2004-05": 0.529,
+    "2005-06": 0.536,
+    "2006-07": 0.541,
+    "2007-08": 0.54,
+    "2008-09": 0.544,
+    "2009-10": 0.543,
+    "2010-11": 0.541,
+    "2012-13": 0.535,
+    "2013-14": 0.541,
+    "2015-16": 0.541,
+    "2016-17": 0.552,
+    "2017-18": 0.556,
+    "2018-19": 0.56,
+    "2019-20": 0.565,
+    "2020-21": 0.572,
+    "2021-22": 0.566,
+    "2022-23": 0.581,
+    "2023-24": 0.58,
+    "2024-25": 0.576,
+    "2025-26": 0.581
+  },
+  "verificationSources": [
+    "https://github.com/nikhgarg/nba-data-analytics/blob/master/team_season.csv",
+    "https://github.com/NocturneBear/NBA-Data-2010-2024",
+    "https://www.basketball-reference.com/leagues/NBA_stats_totals.html",
+    "https://cdn.nba.com/manage/2026/10/2026-27-NBA-Guide_v2.pdf"
+  ],
+  "audit": {
+    "1961-62": {
+      "points": 85510,
+      "fga": 77570,
+      "fta": 26686,
+      "calculatedTs": 0.478716,
+      "publishedTs": 0.479,
+      "method": "球队赛季总计",
+      "rows": 9
+    },
+    "1965-66": {
+      "points": 83165,
+      "fga": 73758,
+      "fta": 26609,
+      "calculatedTs": 0.486539,
+      "publishedTs": 0.487,
+      "method": "球队赛季总计",
+      "rows": 9
+    },
+    "1971-72": {
+      "points": 153604,
+      "fga": 133152,
+      "fta": 43446,
+      "calculatedTs": 0.504386,
+      "publishedTs": 0.504,
+      "method": "球队赛季总计",
+      "rows": 17
+    },
+    "1979-80": {
+      "points": 197239,
+      "fga": 163521,
+      "fta": 50212,
+      "calculatedTs": 0.531314,
+      "publishedTs": 0.531,
+      "method": "球队赛季总计",
+      "rows": 22
+    },
+    "1980-81": {
+      "points": 203886,
+      "fga": 166769,
+      "fta": 54481,
+      "calculatedTs": 0.534459,
+      "publishedTs": 0.534,
+      "method": "球队赛季总计",
+      "rows": 23
+    },
+    "1981-82": {
+      "points": 204776,
+      "fga": 166418,
+      "fta": 53889,
+      "calculatedTs": 0.538518,
+      "publishedTs": 0.539,
+      "method": "球队赛季总计",
+      "rows": 23
+    },
+    "1984-85": {
+      "points": 209041,
+      "fga": 168048,
+      "fta": 55381,
+      "calculatedTs": 0.543202,
+      "publishedTs": 0.543,
+      "method": "球队赛季总计",
+      "rows": 23
+    },
+    "1985-86": {
+      "points": 207875,
+      "fga": 167166,
+      "fta": 57079,
+      "calculatedTs": 0.540551,
+      "publishedTs": 0.541,
+      "method": "球队赛季总计",
+      "rows": 23
+    },
+    "1986-87": {
+      "points": 207338,
+      "fga": 167455,
+      "fta": 57449,
+      "calculatedTs": 0.53789,
+      "publishedTs": 0.538,
+      "method": "球队赛季总计",
+      "rows": 23
+    },
+    "1987-88": {
+      "points": 203993,
+      "fga": 165441,
+      "fta": 54933,
+      "calculatedTs": 0.537924,
+      "publishedTs": 0.538,
+      "method": "球队赛季总计",
+      "rows": 23
+    },
+    "1989-90": {
+      "points": 236882,
+      "fga": 192951,
+      "fta": 63118,
+      "calculatedTs": 0.536605,
+      "publishedTs": 0.537,
+      "method": "球队赛季总计",
+      "rows": 27
+    },
+    "1991-92": {
+      "points": 233155,
+      "fga": 193391,
+      "fta": 59075,
+      "calculatedTs": 0.531386,
+      "publishedTs": 0.531,
+      "method": "球队赛季总计",
+      "rows": 27
+    },
+    "1992-93": {
+      "points": 233073,
+      "fga": 190295,
+      "fta": 61373,
+      "calculatedTs": 0.536295,
+      "publishedTs": 0.536,
+      "method": "球队赛季总计",
+      "rows": 27
+    },
+    "1993-94": {
+      "points": 224737,
+      "fga": 186951,
+      "fta": 58977,
+      "calculatedTs": 0.527797,
+      "publishedTs": 0.528,
+      "method": "球队赛季总计",
+      "rows": 27
+    },
+    "1994-95": {
+      "points": 224518,
+      "fga": 180423,
+      "fta": 59938,
+      "calculatedTs": 0.54285,
+      "publishedTs": 0.543,
+      "method": "球队赛季总计",
+      "rows": 27
+    },
+    "1995-96": {
+      "points": 236619,
+      "fga": 190675,
+      "fta": 62765,
+      "calculatedTs": 0.541979,
+      "publishedTs": 0.542,
+      "method": "球队赛季总计",
+      "rows": 29
+    },
+    "1996-97": {
+      "points": 230433,
+      "fga": 188594,
+      "fta": 60271,
+      "calculatedTs": 0.535609,
+      "publishedTs": 0.536,
+      "method": "球队赛季总计",
+      "rows": 29
+    },
+    "1999-00": {
+      "points": 231787,
+      "fga": 195219,
+      "fta": 60112,
+      "calculatedTs": 0.522824,
+      "publishedTs": 0.523,
+      "method": "球队赛季总计",
+      "rows": 29
+    },
+    "2000-01": {
+      "points": 225459,
+      "fga": 191663,
+      "fta": 59137,
+      "calculatedTs": 0.51786,
+      "publishedTs": 0.518,
+      "method": "球队赛季总计",
+      "rows": 29
+    },
+    "2001-02": {
+      "points": 227046,
+      "fga": 193263,
+      "fta": 56650,
+      "calculatedTs": 0.520297,
+      "publishedTs": 0.52,
+      "method": "球队赛季总计",
+      "rows": 29
+    },
+    "2002-03": {
+      "points": 226102,
+      "fga": 192109,
+      "fta": 58103,
+      "calculatedTs": 0.519358,
+      "publishedTs": 0.519,
+      "method": "球队赛季总计",
+      "rows": 29
+    },
+    "2003-04": {
+      "points": 222097,
+      "fga": 189802,
+      "fta": 57565,
+      "calculatedTs": 0.516191,
+      "publishedTs": 0.516,
+      "method": "球队赛季总计",
+      "rows": 29
+    },
+    "2004-05": {
+      "points": 239109,
+      "fga": 197625,
+      "fta": 64095,
+      "calculatedTs": 0.529408,
+      "publishedTs": 0.529,
+      "method": "球队赛季总计",
+      "rows": 30
+    },
+    "2005-06": {
+      "points": 238641,
+      "fga": 194315,
+      "fta": 64700,
+      "calculatedTs": 0.535591,
+      "publishedTs": 0.536,
+      "method": "球队赛季总计",
+      "rows": 30
+    },
+    "2006-07": {
+      "points": 242899,
+      "fga": 196070,
+      "fta": 64151,
+      "calculatedTs": 0.541469,
+      "publishedTs": 0.541,
+      "method": "球队赛季总计",
+      "rows": 30
+    },
+    "2007-08": {
+      "points": 245811,
+      "fga": 200500,
+      "fta": 61363,
+      "calculatedTs": 0.540245,
+      "publishedTs": 0.54,
+      "method": "球队赛季总计",
+      "rows": 30
+    },
+    "2008-09": {
+      "points": 245879,
+      "fga": 199056,
+      "fta": 60858,
+      "calculatedTs": 0.544381,
+      "publishedTs": 0.544,
+      "method": "球队赛季总计",
+      "rows": 30
+    },
+    "2009-10": {
+      "points": 247100,
+      "fga": 200989,
+      "fta": 60377,
+      "calculatedTs": 0.542946,
+      "publishedTs": 0.543,
+      "method": "球队赛季总计",
+      "rows": 30
+    },
+    "2010-11": {
+      "points": 244894,
+      "fga": 199790,
+      "fta": 59937,
+      "calculatedTs": 0.541412,
+      "publishedTs": 0.541,
+      "method": "球队逐场总计",
+      "rows": 2460
+    },
+    "2012-13": {
+      "points": 241223,
+      "fga": 201609,
+      "fta": 54533,
+      "calculatedTs": 0.534617,
+      "publishedTs": 0.535,
+      "method": "球队逐场总计",
+      "rows": 2458
+    },
+    "2013-14": {
+      "points": 248482,
+      "fga": 204172,
+      "fta": 58029,
+      "calculatedTs": 0.540873,
+      "publishedTs": 0.541,
+      "method": "球队逐场总计",
+      "rows": 2460
+    },
+    "2015-16": {
+      "points": 252572,
+      "fga": 208049,
+      "fta": 57469,
+      "calculatedTs": 0.541221,
+      "publishedTs": 0.541,
+      "method": "球队逐场总计",
+      "rows": 2460
+    },
+    "2016-17": {
+      "points": 259753,
+      "fga": 210114,
+      "fta": 56855,
+      "calculatedTs": 0.55236,
+      "publishedTs": 0.552,
+      "method": "球队逐场总计",
+      "rows": 2460
+    },
+    "2017-18": {
+      "points": 261580,
+      "fga": 211707,
+      "fta": 53325,
+      "calculatedTs": 0.556151,
+      "publishedTs": 0.556,
+      "method": "球队逐场总计",
+      "rows": 2460
+    },
+    "2018-19": {
+      "points": 273573,
+      "fga": 219458,
+      "fta": 56758,
+      "calculatedTs": 0.559611,
+      "publishedTs": 0.56,
+      "method": "球队逐场总计",
+      "rows": 2460
+    },
+    "2019-20": {
+      "points": 236788,
+      "fga": 188116,
+      "fta": 48943,
+      "calculatedTs": 0.56472,
+      "publishedTs": 0.565,
+      "method": "球队逐场总计",
+      "rows": 2118
+    },
+    "2020-21": {
+      "points": 242117,
+      "fga": 190983,
+      "fta": 47135,
+      "calculatedTs": 0.571779,
+      "publishedTs": 0.572,
+      "method": "球队逐场总计",
+      "rows": 2160
+    },
+    "2021-22": {
+      "points": 272115,
+      "fga": 216722,
+      "fta": 53781,
+      "calculatedTs": 0.565997,
+      "publishedTs": 0.566,
+      "method": "球队逐场总计",
+      "rows": 2460
+    },
+    "2022-23": {
+      "points": 282127,
+      "fga": 217220,
+      "fta": 57880,
+      "calculatedTs": 0.581256,
+      "publishedTs": 0.581,
+      "method": "球队逐场总计",
+      "rows": 2460
+    },
+    "2023-24": {
+      "points": 280960,
+      "fga": 218701,
+      "fta": 53430,
+      "calculatedTs": 0.579992,
+      "publishedTs": 0.58,
+      "method": "球队逐场总计",
+      "rows": 2460
+    },
+    "2024-25": {
+      "points": 280010,
+      "fga": 219527,
+      "fta": 53312,
+      "calculatedTs": 0.57619,
+      "publishedTs": 0.576,
+      "method": "联盟完整赛季总计",
+      "rows": 1230
+    },
+    "2025-26": {
+      "points": 284395,
+      "fga": 219159,
+      "fta": 57768,
+      "calculatedTs": 0.581402,
+      "publishedTs": 0.581,
+      "method": "NBA 官方球队总计",
+      "rows": 30
+    }
+  }
+}

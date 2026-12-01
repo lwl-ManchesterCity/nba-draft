@@ -1,0 +1,466 @@
+{
+  "status": "season suggestions; pending identity and data verification",
+  "players": [
+    {
+      "nameZh": "卡里姆·阿卜杜尔-贾巴尔",
+      "name": "Kareem Abdul-Jabbar",
+      "season": "1971–72",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "克莱德·德雷克斯勒",
+      "name": "Clyde Drexler",
+      "season": "1991–92",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "雷·阿伦",
+      "name": "Ray Allen",
+      "season": "2005–06",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "蒂姆·邓肯",
+      "name": "Tim Duncan",
+      "season": "2002–03",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "扬尼斯·阿德托昆博",
+      "name": "Giannis Antetokounmpo",
+      "season": "2019–20",
+      "group": "nba75",
+      "espnId": 3032977
+    },
+    {
+      "nameZh": "凯文·杜兰特",
+      "name": "Kevin Durant",
+      "season": "2013–14",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "卡梅隆·安东尼",
+      "name": "Carmelo Anthony",
+      "season": "2012–13",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "朱利叶斯·欧文",
+      "name": "Julius Erving",
+      "season": "1980–81",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "帕特里克·尤因",
+      "name": "Patrick Ewing",
+      "season": "1989–90",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "查尔斯·巴克利",
+      "name": "Charles Barkley",
+      "season": "1992–93",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "凯文·加内特",
+      "name": "Kevin Garnett",
+      "season": "2003–04",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "乔治·格文",
+      "name": "George Gervin",
+      "season": "1979–80",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "詹姆斯·哈登",
+      "name": "James Harden",
+      "season": "2018–19",
+      "group": "nba75",
+      "espnId": 3992
+    },
+    {
+      "nameZh": "拉里·伯德",
+      "name": "Larry Bird",
+      "season": "1985–86",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "科比·布莱恩特",
+      "name": "Kobe Bryant",
+      "season": "2005–06",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "威尔特·张伯伦",
+      "name": "Wilt Chamberlain",
+      "season": "1961–62",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "阿伦·艾弗森",
+      "name": "Allen Iverson",
+      "season": "2000–01",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "勒布朗·詹姆斯",
+      "name": "LeBron James",
+      "season": "2012–13",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "魔术师约翰逊",
+      "name": "Magic Johnson",
+      "season": "1986–87",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "斯蒂芬·库里",
+      "name": "Stephen Curry",
+      "season": "2015–16",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "迈克尔·乔丹",
+      "name": "Michael Jordan",
+      "season": "1987–88",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "安东尼·戴维斯",
+      "name": "Anthony Davis",
+      "season": "2017–18",
+      "group": "nba75",
+      "espnId": 6583
+    },
+    {
+      "nameZh": "贾森·基德",
+      "name": "Jason Kidd",
+      "season": "2001–02",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "科怀·伦纳德",
+      "name": "Kawhi Leonard",
+      "season": "2016–17",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "达米安·利拉德",
+      "name": "Damian Lillard",
+      "season": "2019–20",
+      "group": "nba75",
+      "espnId": 6606
+    },
+    {
+      "nameZh": "斯科蒂·皮蓬",
+      "name": "Scottie Pippen",
+      "season": "1993–94",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "卡尔·马龙",
+      "name": "Karl Malone",
+      "season": "1996–97",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "奥斯卡·罗伯特森",
+      "name": "Oscar Robertson",
+      "season": "1961–62",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "摩西·马龙",
+      "name": "Moses Malone",
+      "season": "1981–82",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "大卫·罗宾逊",
+      "name": "David Robinson",
+      "season": "1993–94",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "丹尼斯·罗德曼",
+      "name": "Dennis Rodman",
+      "season": "1991–92",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "比尔·拉塞尔",
+      "name": "Bill Russell",
+      "season": "1961–62",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "雷吉·米勒",
+      "name": "Reggie Miller",
+      "season": "1989–90",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "约翰·斯托克顿",
+      "name": "John Stockton",
+      "season": "1989–90",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "伊赛亚·托马斯",
+      "name": "Isiah Thomas",
+      "season": "1984–85",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "史蒂夫·纳什",
+      "name": "Steve Nash",
+      "season": "2006–07",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "德克·诺维茨基",
+      "name": "Dirk Nowitzki",
+      "season": "2006–07",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "哈基姆·奥拉朱旺",
+      "name": "Hakeem Olajuwon",
+      "season": "1993–94",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "德维恩·韦德",
+      "name": "Dwyane Wade",
+      "season": "2008–09",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "沙奎尔·奥尼尔",
+      "name": "Shaquille O’Neal",
+      "season": "1999–00",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "杰里·韦斯特",
+      "name": "Jerry West",
+      "season": "1965–66",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "克里斯·保罗",
+      "name": "Chris Paul",
+      "season": "2008–09",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "拉塞尔·威斯布鲁克",
+      "name": "Russell Westbrook",
+      "season": "2016–17",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "加里·佩顿",
+      "name": "Gary Payton",
+      "season": "1995–96",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "多米尼克·威尔金斯",
+      "name": "Dominique Wilkins",
+      "season": "1987–88",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "保罗·皮尔斯",
+      "name": "Paul Pierce",
+      "season": "2007–08",
+      "group": "nba75"
+    },
+    {
+      "nameZh": "罗恩·阿泰斯特",
+      "name": "Ron Artest",
+      "season": "2003–04",
+      "group": "replacement",
+      "espnId": 25
+    },
+    {
+      "nameZh": "德怀特·霍华德",
+      "name": "Dwight Howard",
+      "season": "2010–11",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "特雷西·麦克格雷迪",
+      "name": "Tracy McGrady",
+      "season": "2002–03",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "文斯·卡特",
+      "name": "Vince Carter",
+      "season": "2000–01",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "姚明",
+      "name": "Yao Ming",
+      "season": "2006–07",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "托尼·帕克",
+      "name": "Tony Parker",
+      "season": "2008–09",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "斯蒂芬·马布里",
+      "name": "Stephon Marbury",
+      "season": "2000–01",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "马努·吉诺比利",
+      "name": "Manu Ginobili",
+      "season": "2007–08",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "昌西·比卢普斯",
+      "name": "Chauncey Billups",
+      "season": "2005–06",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "肖恩·马里昂",
+      "name": "Shawn Marion",
+      "season": "2005–06",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "安德烈·伊戈达拉",
+      "name": "Andre Iguodala",
+      "season": "2007–08",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "保罗·加索尔",
+      "name": "Pau Gasol",
+      "season": "2008–09",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "德里克·罗斯",
+      "name": "Derrick Rose",
+      "season": "2010–11",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "史蒂夫·弗朗西斯",
+      "name": "Steve Francis",
+      "season": "2001–02",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "阿隆佐·莫宁",
+      "name": "Alonzo Mourning",
+      "season": "1999–00",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "本·华莱士",
+      "name": "Ben Wallace",
+      "season": "2002–03",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "克里斯·韦伯",
+      "name": "Chris Webber",
+      "season": "2000–01",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "阿玛雷·斯塔德迈尔",
+      "name": "Amare Stoudemire",
+      "season": "2004–05",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "布雷克·格里芬",
+      "name": "Blake Griffin",
+      "season": "2013–14",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "拉马尔·奥多姆",
+      "name": "Lamar Odom",
+      "season": "2010–11",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "肖恩·坎普",
+      "name": "Shawn Kemp",
+      "season": "1995–96",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "拉希德·华莱士",
+      "name": "Rasheed Wallace",
+      "season": "2000–01",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "吉尔伯特·阿里纳斯",
+      "name": "Gilbert Arenas",
+      "season": "2005–06",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "佩贾·斯托亚科维奇",
+      "name": "Peja Stojakovic",
+      "season": "2003–04",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "克莱·汤普森",
+      "name": "Klay Thompson",
+      "season": "2016–17",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "迪肯贝·穆托姆博",
+      "name": "Dikembe Mutombo",
+      "season": "1994–95",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "布兰登·罗伊",
+      "name": "Brandon Roy",
+      "season": "2008–09",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "拉简·朗多",
+      "name": "Rajon Rondo",
+      "season": "2009–10",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "肖恩·巴蒂尔",
+      "name": "Shane Battier",
+      "season": "2008–09",
+      "group": "replacement"
+    },
+    {
+      "nameZh": "乔·约翰逊",
+      "name": "Joe Johnson",
+      "season": "2006–07",
+      "group": "replacement"
+    }
+  ]
+}

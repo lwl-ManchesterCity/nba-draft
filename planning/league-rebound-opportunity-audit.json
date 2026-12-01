@@ -1,0 +1,306 @@
+{
+  "description": "球队每场未命中运动战投篮的联盟平均值，作为篮板机会代理；不含罚球及球队篮板。",
+  "referenceSeason": "2024-25",
+  "sources": [
+    "https://github.com/nikhgarg/nba-data-analytics/blob/master/team_season.csv",
+    "https://github.com/NocturneBear/NBA-Data-2010-2024",
+    "https://www.basketball-reference.com/leagues/NBA_stats_totals.html",
+    "https://cdn.nba.com/manage/2026/10/2026-27-NBA-Guide_v2.pdf"
+  ],
+  "seasons": {
+    "1961-62": {
+      "fgm": 33048,
+      "fga": 77570,
+      "teamGames": 720,
+      "missesPerTeamGame": 61.836111,
+      "source": "球队赛季总计"
+    },
+    "1965-66": {
+      "fgm": 31914,
+      "fga": 73758,
+      "teamGames": 720,
+      "missesPerTeamGame": 58.116667,
+      "source": "球队赛季总计"
+    },
+    "1971-72": {
+      "fgm": 60543,
+      "fga": 133152,
+      "teamGames": 1394,
+      "missesPerTeamGame": 52.086801,
+      "source": "球队赛季总计"
+    },
+    "1979-80": {
+      "fgm": 78735,
+      "fga": 163521,
+      "teamGames": 1804,
+      "missesPerTeamGame": 46.998891,
+      "source": "球队赛季总计"
+    },
+    "1980-81": {
+      "fgm": 81025,
+      "fga": 166769,
+      "teamGames": 1886,
+      "missesPerTeamGame": 45.463415,
+      "source": "球队赛季总计"
+    },
+    "1981-82": {
+      "fgm": 81732,
+      "fga": 166418,
+      "teamGames": 1886,
+      "missesPerTeamGame": 44.902439,
+      "source": "球队赛季总计"
+    },
+    "1984-85": {
+      "fgm": 82532,
+      "fga": 168048,
+      "teamGames": 1886,
+      "missesPerTeamGame": 45.342524,
+      "source": "球队赛季总计"
+    },
+    "1985-86": {
+      "fgm": 81465,
+      "fga": 167166,
+      "teamGames": 1886,
+      "missesPerTeamGame": 45.440615,
+      "source": "球队赛季总计"
+    },
+    "1986-87": {
+      "fgm": 80422,
+      "fga": 167455,
+      "teamGames": 1886,
+      "missesPerTeamGame": 46.146872,
+      "source": "球队赛季总计"
+    },
+    "1987-88": {
+      "fgm": 79473,
+      "fga": 165441,
+      "teamGames": 1886,
+      "missesPerTeamGame": 45.582185,
+      "source": "球队赛季总计"
+    },
+    "1989-90": {
+      "fgm": 91914,
+      "fga": 192951,
+      "teamGames": 2214,
+      "missesPerTeamGame": 45.635501,
+      "source": "球队赛季总计"
+    },
+    "1991-92": {
+      "fgm": 91371,
+      "fga": 193391,
+      "teamGames": 2214,
+      "missesPerTeamGame": 46.079494,
+      "source": "球队赛季总计"
+    },
+    "1992-93": {
+      "fgm": 90056,
+      "fga": 190295,
+      "teamGames": 2214,
+      "missesPerTeamGame": 45.275068,
+      "source": "球队赛季总计"
+    },
+    "1993-94": {
+      "fgm": 87064,
+      "fga": 186951,
+      "teamGames": 2214,
+      "missesPerTeamGame": 45.116079,
+      "source": "球队赛季总计"
+    },
+    "1994-95": {
+      "fgm": 84105,
+      "fga": 180423,
+      "teamGames": 2214,
+      "missesPerTeamGame": 43.504065,
+      "source": "球队赛季总计"
+    },
+    "1995-96": {
+      "fgm": 88096,
+      "fga": 190675,
+      "teamGames": 2378,
+      "missesPerTeamGame": 43.136669,
+      "source": "球队赛季总计"
+    },
+    "1996-97": {
+      "fgm": 85777,
+      "fga": 188594,
+      "teamGames": 2378,
+      "missesPerTeamGame": 43.236754,
+      "source": "球队赛季总计"
+    },
+    "1999-00": {
+      "fgm": 87591,
+      "fga": 195219,
+      "teamGames": 2378,
+      "missesPerTeamGame": 45.259882,
+      "source": "球队赛季总计"
+    },
+    "2000-01": {
+      "fgm": 84865,
+      "fga": 191663,
+      "teamGames": 2378,
+      "missesPerTeamGame": 44.910849,
+      "source": "球队赛季总计"
+    },
+    "2001-02": {
+      "fgm": 86012,
+      "fga": 193263,
+      "teamGames": 2378,
+      "missesPerTeamGame": 45.101346,
+      "source": "球队赛季总计"
+    },
+    "2002-03": {
+      "fgm": 84937,
+      "fga": 192109,
+      "teamGames": 2378,
+      "missesPerTeamGame": 45.068124,
+      "source": "球队赛季总计"
+    },
+    "2003-04": {
+      "fgm": 83254,
+      "fga": 189802,
+      "teamGames": 2378,
+      "missesPerTeamGame": 44.805719,
+      "source": "球队赛季总计"
+    },
+    "2004-05": {
+      "fgm": 88435,
+      "fga": 197625,
+      "teamGames": 2460,
+      "missesPerTeamGame": 44.386179,
+      "source": "球队赛季总计"
+    },
+    "2005-06": {
+      "fgm": 88166,
+      "fga": 194315,
+      "teamGames": 2460,
+      "missesPerTeamGame": 43.15,
+      "source": "球队赛季总计"
+    },
+    "2006-07": {
+      "fgm": 89860,
+      "fga": 196070,
+      "teamGames": 2460,
+      "missesPerTeamGame": 43.174797,
+      "source": "球队赛季总计"
+    },
+    "2007-08": {
+      "fgm": 91669,
+      "fga": 200500,
+      "teamGames": 2460,
+      "missesPerTeamGame": 44.240244,
+      "source": "球队赛季总计"
+    },
+    "2008-09": {
+      "fgm": 91310,
+      "fga": 199056,
+      "teamGames": 2460,
+      "missesPerTeamGame": 43.799187,
+      "source": "球队赛季总计"
+    },
+    "2009-10": {
+      "fgm": 92730,
+      "fga": 200989,
+      "teamGames": 2460,
+      "missesPerTeamGame": 44.007724,
+      "source": "球队赛季总计"
+    },
+    "2010-11": {
+      "fgm": 91624,
+      "fga": 199790,
+      "teamGames": 2460,
+      "missesPerTeamGame": 43.969919,
+      "source": "球队逐场总计"
+    },
+    "2012-13": {
+      "fgm": 91282,
+      "fga": 201609,
+      "teamGames": 2458,
+      "missesPerTeamGame": 44.884866,
+      "source": "球队逐场总计"
+    },
+    "2013-14": {
+      "fgm": 92779,
+      "fga": 204172,
+      "teamGames": 2460,
+      "missesPerTeamGame": 45.281707,
+      "source": "球队逐场总计"
+    },
+    "2015-16": {
+      "fgm": 94065,
+      "fga": 208049,
+      "teamGames": 2460,
+      "missesPerTeamGame": 46.334959,
+      "source": "球队逐场总计"
+    },
+    "2016-17": {
+      "fgm": 96061,
+      "fga": 210114,
+      "teamGames": 2460,
+      "missesPerTeamGame": 46.363008,
+      "source": "球队逐场总计"
+    },
+    "2017-18": {
+      "fgm": 97435,
+      "fga": 211707,
+      "teamGames": 2460,
+      "missesPerTeamGame": 46.452033,
+      "source": "球队逐场总计"
+    },
+    "2018-19": {
+      "fgm": 101062,
+      "fga": 219458,
+      "teamGames": 2460,
+      "missesPerTeamGame": 48.128455,
+      "source": "球队逐场总计"
+    },
+    "2019-20": {
+      "fgm": 86550,
+      "fga": 188116,
+      "teamGames": 2118,
+      "missesPerTeamGame": 47.95373,
+      "source": "球队逐场总计"
+    },
+    "2020-21": {
+      "fgm": 89020,
+      "fga": 190983,
+      "teamGames": 2160,
+      "missesPerTeamGame": 47.205093,
+      "source": "球队逐场总计"
+    },
+    "2021-22": {
+      "fgm": 99930,
+      "fga": 216722,
+      "teamGames": 2460,
+      "missesPerTeamGame": 47.476423,
+      "source": "球队逐场总计"
+    },
+    "2022-23": {
+      "fgm": 103260,
+      "fga": 217220,
+      "teamGames": 2460,
+      "missesPerTeamGame": 46.325203,
+      "source": "球队逐场总计"
+    },
+    "2023-24": {
+      "fgm": 103739,
+      "fga": 218701,
+      "teamGames": 2460,
+      "missesPerTeamGame": 46.73252,
+      "source": "球队逐场总计"
+    },
+    "2024-25": {
+      "fgm": 102566,
+      "fga": 219527,
+      "teamGames": 2460,
+      "missesPerTeamGame": 47.545122,
+      "source": "联盟完整赛季总计"
+    },
+    "2025-26": {
+      "fgm": 103191,
+      "fga": 219159,
+      "teamGames": 2460,
+      "missesPerTeamGame": 47.141463,
+      "source": "NBA 官方球队总计"
+    }
+  }
+}
