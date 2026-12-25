@@ -1,36 +1,39 @@
 /**
- * NBA 纯算法赛后裁判引擎（零外部 API、毫秒级、确定性、对称可解释）
+ * NBA v4.0 统一口径四维纯算法裁判引擎（基于 2K 风格 player.profile）
+ *
+ * 唯一真实数据源（Single Source of Truth）：
+ * - 所有球队八维评分、四维胜率归因、阵容化学反应与五位对位均源自 `player.profile`
+ * - 严格反对称：交换主客队后，胜率与各项分差精确镜像翻转
  *
  * 四维综合裁判公式：
- * 1. 个人战力与五位置逐位对位（30%）
+ * 1. 个人战力与五位对位（30%）
  * 2. 团队八维综合能力（30%）
  * 3. 阵容化学反应与结构适配（25%）
  * 4. 攻防风格相克与错位优势（15%）
  */
 
 import { lineupFit } from '../../src/engine/lineup-fit.mjs';
-import { adjustedRebounds } from '../../src/engine/league-misses.mjs';
-import { relativeTs } from '../../src/engine/league-ts.mjs';
-import { dims } from './synergy.mjs';
+import { buildPlayerProfile, estimatedPos5 } from './player-profile.mjs';
 import { teamFit } from './team-fit.mjs';
 
 const finite = (x) => typeof x === 'number' && Number.isFinite(x);
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 const POS_ZH = ['控球后卫', '得分后卫', '小前锋', '大前锋', '中锋'];
+const ALL_KEYS = ['creation', 'spacing', 'rim', 'perimeter', 'playmaking', 'rebounding', 'efficiency', 'fit'];
 
 const DIM_META = {
-  creation: { label: '持球创造', evidence: ['points', 'assists'], strong: '持球核心创造力突出，阵地战单打与挡拆发起稳定', weak: '缺少强持球攻坚核心，关键回合自主得分偏薄' },
+  creation: { label: '持球创造', evidence: ['points', 'assists'], strong: '持球核心创造力与突破火力突出，阵地战硬解稳定', weak: '缺少强持球攻坚核心，关键回合自主得分偏薄' },
   spacing: { label: '外线空间', evidence: ['threeAttempts', 'threePct'], strong: '外线投射点分布充分，能有效拉开半场空间', weak: '外线三分产量与命中率偏低，禁区空间易被收缩' },
-  rim: { label: '篮下防守', evidence: ['blocks', 'rebounds'], strong: '护框身高与盖帽威慑在线，限制对手篮下终结', weak: '篮下护框与协防威慑偏弱，面对冲击型内线承压' },
-  perimeter: { label: '外线防守', evidence: ['steals'], strong: '外线体型与抢断压迫力较强，具备不错换防弹性', weak: '外线领防与换防资源偏薄，面对双能卫易被点名' },
-  playmaking: { label: '组织串联', evidence: ['assists', 'turnovers'], strong: '传球视野与助失比占优，球队传导流畅', weak: '二次组织点偏少，核心被夹击时出球压力增大' },
+  rim: { label: '篮下防守', evidence: ['blocks', 'rebounds'], strong: '护框威慑与防篮下效率在线，限制对手禁区终结', weak: '篮下护框与协防威慑偏弱，面对冲击型内线承压' },
+  perimeter: { label: '外线防守', evidence: ['steals'], strong: '外线领防压迫与干扰投篮表现出色，换防弹性好', weak: '外线领防与防三分资源偏薄，面对双能卫易被点名' },
+  playmaking: { label: '组织串联', evidence: ['assists', 'turnovers'], strong: '传球视野、潜在助攻与助失比占优，球队传导流畅', weak: '二次组织点偏少，核心被夹击时出球压力增大' },
   rebounding: { label: '篮板保护', evidence: ['rebounds'], strong: '前后场篮板保护扎实，能稳住二次进攻与退防转换', weak: '篮板卡位与后场板资源偏紧，易丢失二次进攻回合' },
   efficiency: { label: '进攻效率', evidence: ['ts', 'points'], strong: '整体真实命中率与终结效率出众，得分把握度高', weak: '整体出手效率相对偏低，阵地战容易陷入低效单打' },
-  fit: { label: '阵容适配', evidence: ['assists', 'threePct'], strong: '球权分配、外线空间与内外角色互补度较高', weak: '高持球负荷重叠或位置结构不够均衡，需磨合无球职责' },
+  fit: { label: '阵容适配', evidence: ['assists', 'threePct'], strong: '球权分配、外线空间、护框与五位置结构互补度高', weak: '高持球负荷重叠、空间拥堵或位置错位偏重，需磨合分工' },
 };
 
-function estimatedPos5(p) {
-  return p.position === 'C' ? 'C' : p.position === 'G' ? ((p.ast ?? 0) >= 4 ? 'PG' : 'SG') : ((p.heightCm ?? 200) >= 205 ? 'PF' : 'SF');
+function getProfile(p, isMixed) {
+  return p.profile || buildPlayerProfile(p, { isMixed });
 }
 
 function slotMismatchPenalty(team) {
@@ -38,139 +41,190 @@ function slotMismatchPenalty(team) {
   const rank = { PG: 0, SG: 1, SF: 2, PF: 3, C: 4 };
   let penalty = 0;
   team.forEach((p, i) => {
-    const dist = Math.abs(rank[estimatedPos5(p)] - rank[expected[i]]);
-    if (dist >= 2) penalty += dist * 3;
-    else if (dist === 1) penalty += 1;
+    const pos = p.profile?.pos5 || estimatedPos5(p);
+    const dist = Math.abs(rank[pos] - rank[expected[i]]);
+    if (dist >= 2) penalty += dist * 4;
+    else if (dist === 1) penalty += 1.5;
   });
-  return penalty;
+  return Math.round(penalty);
 }
 
-function computeFitScore(team, fit, isMixed) {
-  let score = 60;
-  if (team.some((p) => (p.ast ?? 0) >= 4)) score += 10;
-  else score -= 10;
-  if (fit.shooters.length >= 3) score += 14;
-  else if (fit.shooters.length === 2) score += 9;
-  else if (fit.shooters.length === 1) score -= 2;
-  else if (!isMixed || team.every((p) => finite(p.per36?.tpa))) score -= 12;
-
-  if (fit.rebounders.length >= 2) score += 8;
-  else if (fit.rebounders.length === 1) score += 4;
-  else score -= 6;
-
-  if (fit.rim.length >= 1) score += 6;
-  else if (!isMixed || team.every((p) => finite(p.per36?.blk))) score -= 6;
-
-  if (fit.high.length >= 3) score -= 12;
-  else if (fit.high.length === 2) score -= 5;
-
-  if (fit.inside.length >= 2) score -= 12;
-  score -= slotMismatchPenalty(team) * 0.8;
-  return Math.round(clamp(score, 26, 97));
+/** Top-weighted team rating: balances full 5-man floor with role specialists */
+function aggregateTeamRating(profiles, ratingKey, specialistWeight = 0.35) {
+  const vals = profiles.map((pr) => pr.ratings[ratingKey]).filter(finite).sort((a, b) => b - a);
+  if (!vals.length) return 58;
+  const meanAll = vals.reduce((a, b) => a + b, 0) / vals.length;
+  const top2 = vals.slice(0, Math.min(2, vals.length));
+  const meanTop = top2.reduce((a, b) => a + b, 0) / top2.length;
+  return Math.round(clamp(meanAll * (1 - specialistWeight) + meanTop * specialistWeight, 28, 98));
 }
 
-function computeTeamDimensions(team, diag, fit, engine, isMixed) {
-  const scores = {};
-  for (const d of dims) {
-    const az = diag.avgZ[d];
-    if (finite(az)) {
-      scores[d] = Math.round(clamp(56 + az * 19, 24, 98));
-    } else {
-      const vals = team.map((p) => engine.measure(p).z[d]).filter(finite);
-      scores[d] = vals.length ? Math.round(clamp(56 + (vals.reduce((a, b) => a + b, 0) / vals.length) * 18, 28, 95)) : 55;
-    }
-  }
-  scores.fit = computeFitScore(team, fit, isMixed);
-  return scores;
-}
+function analyzeChemistry(team, profiles, fit, isMixed) {
+  const highLoadNames = team.filter((_, i) => profiles[i].traits.isHighLoad).map((p) => p.name);
+  const shooterNames = team.filter((_, i) => profiles[i].traits.isShooter).map((p) => p.name);
+  const creatorNames = team.filter((_, i) => profiles[i].traits.isCreator).map((p) => p.name);
+  const rimNames = team.filter((_, i) => profiles[i].traits.isRimAnchor).map((p) => p.name);
+  const reboundNames = team.filter((_, i) => profiles[i].traits.isRebounder).map((p) => p.name);
+  const nonSpacingCenters = team.filter((_, i) => profiles[i].traits.isNonSpacingCenter).map((p) => p.name);
 
-function playerSlotScore(p, slotIdx, engine, isMixed) {
-  const baseVal = engine.measure(p).value;
-  const val = finite(baseVal) ? baseVal : 0;
-  const pts = finite(p.pts) ? p.pts : 15;
-  const ast = finite(p.ast) ? p.ast : 3;
-  const reb = isMixed ? (adjustedRebounds(p) ?? p.reb ?? 5) : (p.per36?.reb ?? p.reb ?? 5);
-  const tsEdge = isMixed ? (relativeTs(p) ?? 0) * 100 : ((p.ts ?? 0.57) - 0.57) * 100;
-  const blk = finite(p.per36?.blk) ? p.per36.blk : 0.6;
-  const stl = finite(p.per36?.stl) ? p.per36.stl : 1.0;
-  const tpa = finite(p.per36?.tpa) ? p.per36.tpa : 3.0;
-  const tp = finite(p.tpPct) ? p.tpPct : 0.35;
+  const loads = team.map((p) => p.per36?.load).filter(finite);
+  const totalLoad = loads.length ? Math.round(loads.reduce((a, b) => a + b, 0)) : null;
+  const heights = team.map((p) => p.heightCm).filter(finite);
+  const avgHeightCm = heights.length ? Math.round(heights.reduce((a, b) => a + b, 0) / heights.length) : null;
+  const avgOvr = Math.round(profiles.reduce((s, pr) => s + pr.ovr, 0) / profiles.length);
+  const mismatchPenalty = slotMismatchPenalty(team);
 
-  // Position-specific emphasis
-  if (slotIdx === 0) return val * 8 + pts * 0.45 + ast * 1.6 + tsEdge * 0.55 + stl * 1.8;
-  if (slotIdx === 1) return val * 8 + pts * 0.55 + tpa * tp * 2.2 + tsEdge * 0.65 + stl * 1.5;
-  if (slotIdx === 2) return val * 8 + pts * 0.50 + reb * 0.55 + ast * 0.7 + tsEdge * 0.55 + stl * 1.6;
-  if (slotIdx === 3) return val * 8 + pts * 0.45 + reb * 0.95 + blk * 2.2 + tsEdge * 0.55 + tpa * tp * 1.2;
-  return val * 8 + pts * 0.42 + reb * 1.15 + blk * 2.8 + ast * 0.65 + tsEdge * 0.6;
-}
+  let fitScore = 62;
+  if (creatorNames.length >= 2) fitScore += 10;
+  else if (creatorNames.length === 1) fitScore += 6;
+  else fitScore -= 12;
 
-function buildMatchupAnalysis(hp, ap, slotIdx, isMixed) {
-  const posName = POS_ZH[slotIdx];
-  const traits = [];
-  const compare = (label, hv, av, threshold) => {
-    if (!finite(hv) || !finite(av)) return;
-    const diff = hv - av;
-    if (Math.abs(diff) >= threshold) {
-      traits.push({ label, winner: diff > 0 ? hp.name : ap.name, loser: diff > 0 ? ap.name : hp.name, side: diff > 0 ? 'home' : 'away', mag: Math.abs(diff) / threshold });
-    }
+  if (shooterNames.length >= 4) fitScore += 16;
+  else if (shooterNames.length === 3) fitScore += 12;
+  else if (shooterNames.length === 2) fitScore += 6;
+  else if (shooterNames.length === 1) fitScore -= 5;
+  else if (!isMixed || team.every((p) => finite(p.per36?.tpa))) fitScore -= 15;
+
+  if (reboundNames.length >= 2) fitScore += 7;
+  else if (reboundNames.length === 1) fitScore += 3;
+  else fitScore -= 7;
+
+  if (rimNames.length >= 1) fitScore += 7;
+  else if (!isMixed || team.every((p) => finite(p.per36?.blk))) fitScore -= 8;
+
+  // Usage overload & non-spacing center penalties
+  if (highLoadNames.length >= 4) fitScore -= 16;
+  else if (highLoadNames.length === 3) fitScore -= 10;
+  else if (highLoadNames.length === 2 && shooterNames.length < 2) fitScore -= 6;
+
+  if (nonSpacingCenters.length >= 3) fitScore -= 18;
+  else if (nonSpacingCenters.length === 2) fitScore -= 11;
+
+  fitScore -= mismatchPenalty * 0.9;
+  fitScore = Math.round(clamp(fitScore, 25, 97));
+
+  const spacingGrade =
+    shooterNames.length >= 4 ? '五外拉开' : shooterNames.length === 3 ? '空间充裕' : shooterNames.length === 2 ? '空间均衡' : shooterNames.length === 1 ? '空间偏紧' : '空间拥堵';
+
+  const flags = [];
+  if (highLoadNames.length >= 3) flags.push(`${highLoadNames.length} 名持球大核，球权递减风险`);
+  if (nonSpacingCenters.length >= 2) flags.push(`${nonSpacingCenters.length} 名无三分中锋，禁区拥堵`);
+  if (mismatchPenalty >= 10) flags.push('首发位置错位较明显');
+  if (shooterNames.length >= 3 && rimNames.length >= 1 && creatorNames.length >= 1) flags.push('空间、组织与护框闭环');
+
+  return {
+    fitScore,
+    avgOvr,
+    totalLoad,
+    avgHeightCm,
+    mismatchPenalty,
+    spacingGrade,
+    highLoadCount: highLoadNames.length,
+    highLoadNames,
+    shooterCount: shooterNames.length,
+    shooterNames,
+    creatorCount: creatorNames.length,
+    rimCount: rimNames.length,
+    rimNames,
+    reboundCount: reboundNames.length,
+    nonSpacingCenters,
+    flags,
+    fit,
   };
-  compare('得分火力', hp.pts, ap.pts, 3.0);
-  compare('组织串联', hp.ast, ap.ast, 1.8);
-  compare('篮板控制', isMixed ? adjustedRebounds(hp) : hp.per36?.reb, isMixed ? adjustedRebounds(ap) : ap.per36?.reb, 1.8);
-  compare('进攻效率', isMixed ? relativeTs(hp) : hp.ts, isMixed ? relativeTs(ap) : ap.ts, 0.025);
-  compare('外线投射', (hp.per36?.tpa ?? 0) * (hp.tpPct ?? 0), (ap.per36?.tpa ?? 0) * (ap.tpPct ?? 0), 0.7);
-  compare('护框威慑', hp.per36?.blk, ap.per36?.blk, 0.6);
-  compare('外线抢断压迫', hp.per36?.stl, ap.per36?.stl, 0.45);
+}
 
-  const homeWins = traits.filter((t) => t.side === 'home').sort((a, b) => b.mag - a.mag);
-  const awayWins = traits.filter((t) => t.side === 'away').sort((a, b) => b.mag - a.mag);
+function computeTeamDimensions(profiles, chem) {
+  return {
+    creation: aggregateTeamRating(profiles, 'creation', 0.45),
+    spacing: aggregateTeamRating(profiles, 'outside', 0.25),
+    rim: aggregateTeamRating(profiles, 'interiorDef', 0.55),
+    perimeter: aggregateTeamRating(profiles, 'perimeterDef', 0.30),
+    playmaking: aggregateTeamRating(profiles, 'playmaking', 0.48),
+    rebounding: aggregateTeamRating(profiles, 'rebounding', 0.40),
+    efficiency: aggregateTeamRating(profiles, 'efficiency', 0.25),
+    fit: chem.fitScore,
+  };
+}
+
+function slotProfileScore(pr, slotIdx) {
+  const r = pr.ratings;
+  const g = (k) => (finite(r[k]) ? r[k] : 60);
+  // Position-weighted blend of OVR + role-critical profile ratings
+  if (slotIdx === 0) return pr.ovr * 0.40 + g('playmaking') * 0.22 + g('creation') * 0.16 + g('outside') * 0.12 + g('perimeterDef') * 0.10;
+  if (slotIdx === 1) return pr.ovr * 0.40 + g('creation') * 0.20 + g('outside') * 0.18 + g('efficiency') * 0.12 + g('perimeterDef') * 0.10;
+  if (slotIdx === 2) return pr.ovr * 0.40 + g('creation') * 0.16 + g('outside') * 0.14 + g('perimeterDef') * 0.15 + g('rebounding') * 0.15;
+  if (slotIdx === 3) return pr.ovr * 0.40 + g('rebounding') * 0.18 + g('interiorDef') * 0.16 + g('efficiency') * 0.14 + g('outside') * 0.12;
+  return pr.ovr * 0.40 + g('interiorDef') * 0.22 + g('rebounding') * 0.20 + g('efficiency') * 0.12 + g('playmaking') * 0.06;
+}
+
+function buildMatchupAnalysis(hp, ap, hPr, aPr, slotIdx) {
+  const posName = POS_ZH[slotIdx];
+  const checks = [
+    ['持球创造', 'creation'],
+    ['外线投射', 'outside'],
+    ['组织串联', 'playmaking'],
+    ['终结效率', 'efficiency'],
+    ['内线护框', 'interiorDef'],
+    ['外线防守', 'perimeterDef'],
+    ['篮板保护', 'rebounding'],
+  ];
+  const diffs = checks
+    .map(([label, key]) => {
+      const hv = hPr.ratings[key];
+      const av = aPr.ratings[key];
+      return finite(hv) && finite(av) ? { label, diff: hv - av } : null;
+    })
+    .filter(Boolean);
+
+  const homeWins = diffs.filter((x) => x.diff >= 6).sort((a, b) => b.diff - a.diff);
+  const awayWins = diffs.filter((x) => x.diff <= -6).sort((a, b) => a.diff - b.diff);
 
   const hText = homeWins.length
-    ? `${hp.name}在${homeWins.slice(0, 2).map((t) => t.label).join('与')}上占优`
-    : `${hp.name}攻防输出较为均衡`;
+    ? `${hp.name}在${homeWins.slice(0, 2).map((x) => x.label).join('与')}上占优`
+    : `${hp.name}各项能力均衡`;
   const aText = awayWins.length
-    ? `${ap.name}在${awayWins.slice(0, 2).map((t) => t.label).join('与')}上更具威胁`
-    : `${ap.name}整体表现稳健`;
+    ? `${ap.name}在${awayWins.slice(0, 2).map((x) => x.label).join('与')}上更具威胁`
+    : `${ap.name}表现稳健`;
 
-  const swing =
-    homeWins.length > awayWins.length + 1
-      ? `该${posName}对位主队账面占优，客队需依靠协防轮转限制其发挥。`
-      : awayWins.length > homeWins.length + 1
+  const slotDelta = slotProfileScore(hPr, slotIdx) - slotProfileScore(aPr, slotIdx);
+  const verdict =
+    slotDelta >= 5
+      ? `该${posName}对位主队整体占优，客队需依靠协防轮转限制其发挥。`
+      : slotDelta <= -5
         ? `该${posName}对位客队冲击力更强，主队需注意防线保护与错位应对。`
-        : `双方在${posName}位置各具特点，对位走势取决于临场手感与球队战术倾斜。`;
+        : `双方在${posName}位置势均力敌，走势取决于临场手感与战术倾斜。`;
 
-  return `${hText}，而${aText}。${swing}`;
+  return `${hText}，而${aText}。${verdict}`;
 }
 
-function buildSideReport(teamName, oppName, team, scores, oppScores, fit) {
-  const allKeys = [...dims, 'fit'];
-  const sortedDesc = [...allKeys].sort((a, b) => scores[b] - scores[a]);
-  const sortedAsc = [...allKeys].sort((a, b) => scores[a] - scores[b]);
+function buildSideReport(teamName, oppName, team, scores, oppScores, chem) {
+  const sortedDesc = [...ALL_KEYS].sort((a, b) => scores[b] - scores[a]);
+  const sortedAsc = [...ALL_KEYS].sort((a, b) => scores[a] - scores[b]);
 
   const strengths = sortedDesc.slice(0, 2).map((k) => {
     const meta = DIM_META[k];
-    if (k === 'spacing' && fit.shooters.length >= 2) {
-      return { text: `${fit.shooters.slice(0, 2).join('、')}领衔外线投射，${meta.strong}`, metrics: meta.evidence };
+    if (k === 'spacing' && chem.shooterNames.length >= 2) {
+      return { text: `${chem.shooterNames.slice(0, 2).join('、')}领衔外线投射，${meta.strong}`, metrics: meta.evidence };
     }
-    if (k === 'creation' && fit.creators.length) {
-      return { text: `由${fit.creators[0]}主导发起，${meta.strong}`, metrics: meta.evidence };
+    if (k === 'creation' && chem.fit.creators.length) {
+      return { text: `由${chem.fit.creators[0]}主导发起，${meta.strong}`, metrics: meta.evidence };
     }
-    if (k === 'rim' && fit.rim.length) {
-      return { text: `${fit.rim[0]}坐镇内线，${meta.strong}`, metrics: meta.evidence };
+    if (k === 'rim' && chem.rimNames.length) {
+      return { text: `${chem.rimNames[0]}坐镇内线，${meta.strong}`, metrics: meta.evidence };
     }
     return { text: meta.strong, metrics: meta.evidence };
   });
 
   const weaknesses = [];
-  if (fit.high.length >= 2) {
+  if (chem.highLoadCount >= 3) {
     weaknesses.push({
-      text: `${fit.high.slice(0, 2).join('、')}均为高持球负荷核心，需明确无球分工`,
+      text: `${chem.highLoadNames.slice(0, 2).join('、')}等 ${chem.highLoadCount} 名持球大核同场，球权递减与无球衔接需警惕`,
       metrics: ['assists', 'turnovers'],
     });
   }
-  if (fit.inside.length >= 2) {
+  if (chem.nonSpacingCenters.length >= 2) {
     weaknesses.push({
-      text: `${fit.inside.slice(0, 2).join('、')}外线出手偏少，双塔同场易压缩篮下空间`,
+      text: `${chem.nonSpacingCenters.slice(0, 2).join('、')}缺少三分牵制，双塔同场易压缩篮下空间`,
       metrics: ['threeAttempts'],
     });
   }
@@ -181,33 +235,34 @@ function buildSideReport(teamName, oppName, team, scores, oppScores, fit) {
   }
 
   const bestKey = sortedDesc[0];
-  const oppWeakKey = [...allKeys].sort((a, b) => oppScores[a] - oppScores[b])[0];
+  const oppWeakKey = [...ALL_KEYS].sort((a, b) => oppScores[a] - oppScores[b])[0];
+  const primary = chem.fit.creators[0] || team[0].name;
+  const secondary = chem.fit.creators[1] || team[1].name;
+
   let gameplan = '';
-  if (oppWeakKey === 'rim' && (scores.creation >= 65 || scores.efficiency >= 65)) {
-    gameplan = `针对${oppName}护框偏薄的短板，坚持由${fit.creators[0] || team[0].name}打挡拆攻框与顺下终结，持续施压禁区。`;
-  } else if (bestKey === 'spacing' || scores.spacing >= 75) {
+  if (oppWeakKey === 'rim' && (scores.creation >= 72 || scores.efficiency >= 72)) {
+    gameplan = `针对${oppName}护框偏薄的短板，坚持由${primary}打挡拆攻框与顺下终结，持续施压禁区。`;
+  } else if (bestKey === 'spacing' || scores.spacing >= 78) {
     gameplan = `发挥外线投射与空间牵制优势，多用五外拉开与高位手递手，把${oppName}内线调离禁区创造错位。`;
   } else if (bestKey === 'rim' || bestKey === 'rebounding') {
     gameplan = `立足内线护框与后场篮板保护，压缩${oppName}禁区出手效率，通过稳健防守带动转换反击。`;
   } else if (bestKey === 'perimeter') {
-    gameplan = `依托外线换防与抢断压迫打乱${oppName}组织节奏，迫使对手陷入低效单打并抢占反击回合。`;
+    gameplan = `依托外线领防与干扰压迫打乱${oppName}组织节奏，迫使对手陷入低效单打并抢占反击回合。`;
   } else {
-    gameplan = `围绕${fit.creators[0] || team[0].name}保持球权流畅转移，针对${oppName}${DIM_META[oppWeakKey].label}薄弱环节持续制造错位机会。`;
+    gameplan = `围绕${primary}保持球权流畅转移，针对${oppName}${DIM_META[oppWeakKey].label}薄弱环节持续制造错位机会。`;
   }
 
-  const primary = fit.creators[0] || team[0].name;
-  const secondary = fit.creators[1] || team[1].name;
   const adaptation =
-    fit.high.length >= 2
-      ? `建议由${primary}主控发起、${secondary}分担次级组织与弱侧接应；多名高负荷核心同场时，需观察无球跑位与接球投篮的衔接效果。`
-      : `由${primary}承担主要持球发起，${secondary}负责衔接策应，其余队友围绕空间拉扯与内线终结落位，分工相对清晰。`;
+    chem.highLoadCount >= 3
+      ? `建议由${primary}主控发起、${secondary}分担次级组织与弱侧接应；多名高持球核心同场时，必须明确无球跑位与定点投射分工。`
+      : `由${primary}承担主要持球发起，${secondary}负责衔接策应，其余队友围绕空间拉扯与内线终结落位，结构相对清晰。`;
 
   const extreme =
-    scores.spacing < 58
+    scores.spacing < 62
       ? `若外线投射持续失准，${oppName}收缩禁区将直接放大${primary}的突破与出球失误风险。`
-      : scores.rim < 58
+      : scores.rim < 62
         ? `若内线护框遭遇犯规困扰，${teamName}禁区防守与后场板保护将明显承压。`
-        : `若${primary}被对手高强度夹击限制，需观察${secondary}能否稳定接管组织并保持半场效率。`;
+        : `若${primary}被对手高强度夹击限制，需观察${secondary}能否稳定接管组织并维持半场效率。`;
 
   return {
     strengths: strengths.map((s) => s.text),
@@ -228,79 +283,108 @@ export function runRefereeReview({ home, away, engine, isMixed = false }) {
   const hFit = lineupFit(home, isMixed);
   const aFit = lineupFit(away, isMixed);
 
-  const hScores = computeTeamDimensions(home, hDiag, hFit, engine, isMixed);
-  const aScores = computeTeamDimensions(away, aDiag, aFit, engine, isMixed);
+  const hProfiles = home.map((p) => getProfile(p, isMixed));
+  const aProfiles = away.map((p) => getProfile(p, isMixed));
 
-  // 1. Personal Talent + Positional Matchup (30%)
-  const slotDiffs = [0, 1, 2, 3, 4].map((i) => playerSlotScore(home[i], i, engine, isMixed) - playerSlotScore(away[i], i, engine, isMixed));
-  const matchupEdge = slotDiffs.reduce((a, b) => a + b, 0) / 5;
+  const hChem = analyzeChemistry(home, hProfiles, hFit, isMixed);
+  const aChem = analyzeChemistry(away, aProfiles, aFit, isMixed);
 
-  // 2. Team 8-Dimension Power (30%)
-  const allKeys = [...dims, 'fit'];
-  const dimEdge = allKeys.reduce((s, k) => s + (hScores[k] - aScores[k]), 0) / allKeys.length;
+  const hScores = computeTeamDimensions(hProfiles, hChem);
+  const aScores = computeTeamDimensions(aProfiles, aChem);
 
-  // 3. Chemistry & Structure (25%)
-  const chemEdge = hScores.fit - aScores.fit;
+  // Dimension 1: Personal Talent & Positional Matchup (30%)
+  const hSlotScores = [0, 1, 2, 3, 4].map((i) => slotProfileScore(hProfiles[i], i));
+  const aSlotScores = [0, 1, 2, 3, 4].map((i) => slotProfileScore(aProfiles[i], i));
+  const hMatchupAvg = Math.round(hSlotScores.reduce((a, b) => a + b, 0) / 5);
+  const aMatchupAvg = Math.round(aSlotScores.reduce((a, b) => a + b, 0) / 5);
+  const matchupDelta = hMatchupAvg - aMatchupAvg;
 
-  // 4. Style Clash & Mismatch (15%)
-  const hPaintAttack = (hScores.creation + hScores.efficiency) / 2 - aScores.rim;
-  const aPaintAttack = (aScores.creation + aScores.efficiency) / 2 - hScores.rim;
-  const hSpaceStretch = hScores.spacing - aScores.perimeter;
-  const aSpaceStretch = aScores.spacing - hScores.perimeter;
-  const clashEdge = (hPaintAttack - aPaintAttack) * 0.55 + (hSpaceStretch - aSpaceStretch) * 0.45;
+  // Dimension 2: Team 8-Dimension Power (30%)
+  const hDimAvg = Math.round(ALL_KEYS.reduce((s, k) => s + hScores[k], 0) / ALL_KEYS.length);
+  const aDimAvg = Math.round(ALL_KEYS.reduce((s, k) => s + aScores[k], 0) / ALL_KEYS.length);
+  const dimDelta = hDimAvg - aDimAvg;
 
-  // Weighted net edge (strictly antisymmetric: swapping home & away negates netEdge!)
-  const netEdge = matchupEdge * 0.30 + dimEdge * 0.30 + chemEdge * 0.25 + clashEdge * 0.15;
-  const rawWin = 100 / (1 + Math.exp(-netEdge / 13));
+  // Dimension 3: Chemistry & Structure (25%)
+  const chemDelta = hChem.fitScore - aChem.fitScore;
+
+  // Dimension 4: Style Clash & Mismatch (15%)
+  const hClash = Math.round(
+    clamp(
+      50 + ((hScores.creation + hScores.efficiency) / 2 - aScores.rim) * 0.55 + (hScores.spacing - aScores.perimeter) * 0.45,
+      20,
+      95,
+    ),
+  );
+  const aClash = Math.round(
+    clamp(
+      50 + ((aScores.creation + aScores.efficiency) / 2 - hScores.rim) * 0.55 + (aScores.spacing - hScores.perimeter) * 0.45,
+      20,
+      95,
+    ),
+  );
+  const clashDelta = hClash - aClash;
+
+  // Weighted net edge -> Smooth antisymmetric S-curve [28, 72]
+  const netEdge = matchupDelta * 0.30 + dimDelta * 0.30 + chemDelta * 0.25 + clashDelta * 0.15;
+  const rawWin = 100 / (1 + Math.exp(-netEdge / 9.5));
   const blueWinRate = Math.round(clamp(rawWin, 28, 72));
   const redWinRate = 100 - blueWinRate;
 
-  const hReport = buildSideReport('主队', '客队', home, hScores, aScores, hFit);
-  const aReport = buildSideReport('客队', '主队', away, aScores, hScores, aFit);
+  const attribution = [
+    { key: 'matchup', label: '个人战力与五位对位', weight: 30, homeScore: hMatchupAvg, awayScore: aMatchupAvg, delta: matchupDelta },
+    { key: 'teamDims', label: '团队八维攻防能力', weight: 30, homeScore: hDimAvg, awayScore: aDimAvg, delta: dimDelta },
+    { key: 'chemistry', label: '阵容化学反应与适配', weight: 25, homeScore: hChem.fitScore, awayScore: aChem.fitScore, delta: chemDelta },
+    { key: 'clash', label: '攻防风格相克与错位', weight: 15, homeScore: hClash, awayScore: aClash, delta: clashDelta },
+  ];
 
-  const hBest = [...allKeys].sort((a, b) => hScores[b] - hScores[a]).slice(0, 2).map((k) => DIM_META[k].label);
-  const aBest = [...allKeys].sort((a, b) => aScores[b] - aScores[a]).slice(0, 2).map((k) => DIM_META[k].label);
+  const hReport = buildSideReport('主队', '客队', home, hScores, aScores, hChem);
+  const aReport = buildSideReport('客队', '主队', away, aScores, hScores, aChem);
+
+  const hBest = [...ALL_KEYS].sort((a, b) => hScores[b] - hScores[a]).slice(0, 2).map((k) => DIM_META[k].label);
+  const aBest = [...ALL_KEYS].sort((a, b) => aScores[b] - aScores[a]).slice(0, 2).map((k) => DIM_META[k].label);
   const verdictTone =
     blueWinRate >= 57
-      ? '综合战力与阵容适配度主队占优。'
+      ? '综合战力与阵容适配度主队明显占优。'
       : redWinRate >= 57
-        ? '综合战力与阵容适配度客队占优。'
+        ? '综合战力与阵容适配度客队明显占优。'
         : blueWinRate > redWinRate
           ? '双方整体势均力敌，主队在细节结构上略占上风。'
           : redWinRate > blueWinRate
             ? '双方整体势均力敌，客队在细节结构上略占上风。'
-            : '双方纸面实力与结构非常接近，胜负高度取决于临场执行。';
+            : '双方纸面战力与结构非常接近，胜负高度取决于临场执行。';
 
   const summary = `主队在${hBest.join('与')}方面更具优势，客队则在${aBest.join('与')}上表现突出。${verdictTone}`;
 
   const matchups = POS_ZH.map((position, i) => ({
     title: `${position} · ${home[i].name} vs ${away[i].name}`,
-    analysis: buildMatchupAnalysis(home[i], away[i], i, isMixed),
+    analysis: buildMatchupAnalysis(home[i], away[i], hProfiles[i], aProfiles[i], i),
   }));
 
-  // 3 Key Factors
-  const dimGaps = [...allKeys]
+  const dimGaps = [...ALL_KEYS]
     .map((k) => ({ k, diff: hScores[k] - aScores[k] }))
     .sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff));
-  const biggestSlot = slotDiffs
-    .map((d, i) => ({ i, d }))
-    .sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0];
+  const slotDiffs = [0, 1, 2, 3, 4].map((i) => ({ i, diff: hSlotScores[i] - aSlotScores[i] })).sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff));
 
   const keyFactors = [
-    `${DIM_META[dimGaps[0].k].label}差距明显，${dimGaps[0].diff >= 0 ? '主队' : '客队'}在该维度具备稳定先手优势`,
-    `${POS_ZH[biggestSlot.i]}对位（${home[biggestSlot.i].name} vs ${away[biggestSlot.i].name}）是全场最关键的攻防胜负手`,
-    `${DIM_META[dimGaps[1].k].label}与双方球权空间衔接，将直接影响关键回合的进攻上限`,
+    `${DIM_META[dimGaps[0].k].label}分差最大，${dimGaps[0].diff >= 0 ? '主队' : '客队'}在该维度具备稳定先手优势`,
+    `${POS_ZH[slotDiffs[0].i]}对位（${home[slotDiffs[0].i].name} vs ${away[slotDiffs[0].i].name}）是全场最关键的攻防胜负手`,
+    `${DIM_META[dimGaps[1].k].label}与双方球权空间衔接，将直接决定关键回合的进攻上限`,
   ];
 
   return {
     mode: 'algorithm',
-    engine: 'local-referee-v3',
+    engine: 'local-referee-v4',
     textValidation: 'algorithmic',
     droppedItems: 0,
     verdict: {
       blueWinRate,
       redWinRate,
       summary,
+    },
+    attribution,
+    chemistry: {
+      home: hChem,
+      away: aChem,
     },
     dimensionScores: {
       home: hScores,

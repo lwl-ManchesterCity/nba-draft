@@ -8,4 +8,5 @@ declare module '*.mjs' {
   export function runRefereeReview(params: any): any;
   export function normalizeCoachDecision(raw: any, availableSet: Set<number>, playerMap: Map<number, any>): any;
   export function createCoachRegistry(context?: any): any;
+  export function buildPlayerProfile(p: any, options?: { isMixed?: boolean }): any;
 }

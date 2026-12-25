@@ -9,10 +9,12 @@ it('preserves unavailable historical defensive and rebounding splits',async()=>{
  expect(mixedAbsoluteScore(wilt,'boards').value).not.toBeNull();
 });
 
-it('uses a game-style Jordan shooting rating without changing historical attempts',async()=>{
+it('uses real shooting stats without 2K overrides and keeps pre-1979 subjective estimates',async()=>{
  const {mixedAbsoluteScore}=await import('../src/engine/position-metrics');
- const player={name:'Michael Jordan',seasons:[{season:'1987-88',tpm:7,tpa:53}],tpShrunk:0.186};
- expect(mixedAbsoluteScore(player,'shooting').value).toBe(70);
- expect(player.seasons[0].tpm).toBe(7);
- expect(mixedAbsoluteScore({...player,name:'Another Player'},'shooting').value).not.toBe(70);
+ const jordan={name:'Michael Jordan',seasons:[{season:'1987-88',tpm:7,tpa:53}],tpShrunk:0.186};
+ expect(mixedAbsoluteScore(jordan,'shooting').estimated).toBe(false);
+ expect(mixedAbsoluteScore(jordan,'shooting').value).toBeLessThan(30);
+ const wilt={name:'Wilt Chamberlain',seasons:[{season:'1961-62'}]};
+ expect(mixedAbsoluteScore(wilt,'shooting').estimated).toBe(true);
+ expect(mixedAbsoluteScore(wilt,'shooting').value).toBe(25);
 });

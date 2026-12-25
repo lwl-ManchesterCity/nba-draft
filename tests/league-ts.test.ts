@@ -23,7 +23,7 @@ it('keeps high production distinguishable without making missing data look obser
  expect(mixedAbsoluteScore(magic,'peakAssist').value).toBeLessThan(100);
  expect(mixedAbsoluteScore(wilt,'blocks').value).toBeNull();
  expect(mixedAbsoluteScore(wilt,'blocks').reason).toContain('没有完整官方统计');
- expect(mixedAbsoluteScore(wilt,'shooting').reason).toContain('1970–71');
+ expect(mixedAbsoluteScore(wilt,'shooting').reason).toContain('尚未设立三分线');
 });
 
 it('calibrates rebounds by missed field goals while retaining missing splits',async()=>{

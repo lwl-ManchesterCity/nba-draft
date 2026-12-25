@@ -19,6 +19,7 @@ import { makeMixedEngine } from '../../shared/core/mixed-engine.mjs';
 import { runRefereeReview } from '../../shared/core/local-review.mjs';
 import { normalizeCoachDecision } from '../../shared/coach-protocol.mjs';
 import { createCoachRegistry } from '../../coaches/registry.mjs';
+import { buildPlayerProfile } from '../../shared/core/player-profile.mjs';
 
 export type PoolMode = 'current' | 'mixed';
 
@@ -41,17 +42,17 @@ const mergedCurrentRaw = ((currentRaw as any).players || []).map((p: any) => ({
 }));
 
 const currentEngine = makeEngine(mergedCurrentRaw);
-const currentPlayers = mergedCurrentRaw.map((p: any) => ({
-  ...p,
-  value: currentEngine.measure(p).value,
-}));
+const currentPlayers = mergedCurrentRaw.map((p: any) => {
+  const profile = buildPlayerProfile(p, { isMixed: false });
+  return { ...p, value: currentEngine.measure(p).value, ovr: profile.ovr, profile };
+});
 
 const rawMixedPlayers = (mixedRaw as any).players || [];
 const mixedEngine = makeMixedEngine(rawMixedPlayers);
-const mixedPlayers = rawMixedPlayers.map((p: any) => ({
-  ...p,
-  value: mixedEngine.measure(p).value,
-}));
+const mixedPlayers = rawMixedPlayers.map((p: any) => {
+  const profile = buildPlayerProfile(p, { isMixed: true });
+  return { ...p, value: mixedEngine.measure(p).value, ovr: profile.ovr, profile };
+});
 
 const pools: Record<PoolMode, PoolBundle> = {
   current: {
