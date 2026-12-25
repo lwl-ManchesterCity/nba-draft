@@ -1,6 +1,6 @@
 {
   "name": "nba-draft",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "concurrently \"node server/start.mjs\" \"vite --host 127.0.0.1\"",
