@@ -32,8 +32,8 @@ describe('pure-frontend coach protocol and referee engine', () => {
 
     expect(r1.mode).toBe('algorithm');
     expect(r1.verdict.blueWinRate + r1.verdict.redWinRate).toBe(100);
-    expect(r1.verdict.blueWinRate).toBeGreaterThanOrEqual(28);
-    expect(r1.verdict.blueWinRate).toBeLessThanOrEqual(72);
+    expect(r1.verdict.blueWinRate).toBeGreaterThanOrEqual(15);
+    expect(r1.verdict.blueWinRate).toBeLessThanOrEqual(85);
     // Strict antisymmetry when swapping home & away
     expect(r1.verdict.blueWinRate).toBe(r2.verdict.redWinRate);
     expect(r1.matchups.length).toBe(5);

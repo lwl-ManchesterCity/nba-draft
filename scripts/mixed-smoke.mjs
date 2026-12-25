@@ -16,7 +16,7 @@ try{
  await page.getByRole('tab',{name:/五位对位/}).click();
  await page.getByRole('button',{name:/展开全部/}).click();
  assert.match(await page.locator('.review-modal').innerText(),/1987-88/);
- assert.match(await page.locator('.review-modal').innerText(),/模拟估算/);
+ assert.match(await page.locator('.review-modal').innerText(),/NBA 2K26/);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await page.locator('.close').click();await page.getByText('重新开始').click();
  await page.locator('.bp-option button').click();

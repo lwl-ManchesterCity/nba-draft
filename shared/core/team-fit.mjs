@@ -6,9 +6,15 @@ const top = (team, score) => [...team].sort((a, b) => score(b) - score(a));
 
 export function teamFit(team, opponent, mixed = false) {
   const reb = (p) => (mixed ? adjustedRebounds(p) : p.per36?.reb);
-  const creators = top(team, (p) => (p.astRatio ?? 0) * 20 + (p.per36?.load ?? 0) * 0.08);
-  const shooters = top(team, (p) => (p.per36?.tpa ?? 0) * (p.tpShrunk ?? 0));
-  const rebounders = top(team, (p) => reb(p) ?? 0);
+  const creators = top(team, (p) =>
+    finite(p.profile?.ratings?.playmaking)
+      ? p.profile.ratings.playmaking + (p.per36?.load ?? 0) * 0.25
+      : (p.astRatio ?? 0) * 20 + (p.per36?.load ?? 0) * 0.08,
+  );
+  const shooters = top(team, (p) =>
+    finite(p.profile?.ratings?.outside) ? p.profile.ratings.outside : (p.per36?.tpa ?? 0) * (p.tpShrunk ?? 0),
+  );
+  const rebounders = top(team, (p) => (finite(p.profile?.ratings?.rebounding) ? p.profile.ratings.rebounding : reb(p) ?? 0));
   const first = creators[0];
   const second = creators[1];
   const shooter = shooters[0];

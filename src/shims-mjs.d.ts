@@ -9,4 +9,5 @@ declare module '*.mjs' {
   export function normalizeCoachDecision(raw: any, availableSet: Set<number>, playerMap: Map<number, any>): any;
   export function createCoachRegistry(context?: any): any;
   export function buildPlayerProfile(p: any, options?: { isMixed?: boolean }): any;
+  export function slotMismatchDetail(p: any, slotIdx: number): { dist: number; cost: number; severe: boolean; primaryMatch: boolean; secondaryMatch: boolean };
 }
