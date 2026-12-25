@@ -13,6 +13,8 @@ try{
  assert.equal(await page.locator('.slot.filled').count(),10);
  await page.locator('.roster').first().getByRole('button',{name:/下移/}).first().click();
  await page.getByText('查看阵容复盘').click();await page.waitForSelector('.review-modal',{timeout:60000});
+ await page.getByRole('tab',{name:/五位对位/}).click();
+ await page.getByRole('button',{name:/展开全部/}).click();
  assert.match(await page.locator('.review-modal').innerText(),/1987-88/);
  assert.match(await page.locator('.review-modal').innerText(),/模拟估算/);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
