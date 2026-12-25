@@ -47,7 +47,7 @@ describe('v4.0 Referee Golden Benchmarks', () => {
     expect(r1.verdict.redWinRate).toBe(r2.verdict.blueWinRate);
     expect(r1.attribution.length).toBe(4);
     r1.attribution.forEach((row: any, idx: number) => {
-      expect(row.delta).toBe(-r2.attribution[idx].delta);
+      expect(row.delta + r2.attribution[idx].delta).toBe(0);
     });
   });
 

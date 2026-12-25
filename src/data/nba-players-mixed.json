@@ -1246,66 +1246,6 @@
       "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2013/types/2/athletes/1975/statistics"
     },
     {
-      "id": 37,
-      "name": "Charles Barkley",
-      "nameZh": "查尔斯·巴克利",
-      "team": "PHX",
-      "position": "F",
-      "heightCm": 198,
-      "weightKg": 114.3,
-      "gp": 76.0,
-      "mpg": 37.61842105263158,
-      "pts": 25.57894736842105,
-      "reb": 12.210526315789474,
-      "ast": 5.065789473684211,
-      "stl": 1.5657894736842106,
-      "blk": 0.9736842105263158,
-      "tov": 3.0657894736842106,
-      "ts": 0.5955590412234695,
-      "tpPct": 0.30454545454545456,
-      "tpShrunk": 0.30666666666666664,
-      "astRatio": 0.17111,
-      "astTo": 1.6523605150214593,
-      "per": 25.9,
-      "nbaRating": null,
-      "oreb36": 2.9842602308499475,
-      "dreb36": 8.700944386149002,
-      "per36": {
-        "reb": 11.68520461699895,
-        "blk": 0.9317943336831059,
-        "stl": 1.4984260230849948,
-        "tpa": 2.770199370409234,
-        "load": 23.484742917103883
-      },
-      "seasons": [
-        {
-          "season": "1992-93",
-          "gp": 76.0,
-          "mpg": 37.61842105263158,
-          "pts": 25.57894736842105,
-          "reb": 12.210526315789474,
-          "ast": 5.065789473684211,
-          "stl": 1.5657894736842106,
-          "blk": 0.9736842105263158,
-          "tov": 3.0657894736842106,
-          "per": 25.9,
-          "points": 1944.0,
-          "fga": 1376.0,
-          "fta": 582.0,
-          "tpa": 220.0,
-          "tpm": 67.0
-        }
-      ],
-      "weights": [
-        {
-          "season": 1993,
-          "weight": 1
-        }
-      ],
-      "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/1993/types/2/athletes/37/statistics",
-      "perSource": "https://github.com/peasant98/TheNBACSV"
-    },
-    {
       "id": 63,
       "name": "Chauncey Billups",
       "nameZh": "昌西·比卢普斯",
@@ -1422,6 +1362,65 @@
         }
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/types/2/athletes/4433255/statistics"
+    },
+    {
+      "id": 574,
+      "name": "Chris Mullin",
+      "nameZh": "克里斯·穆林",
+      "team": "GS",
+      "position": "F",
+      "heightCm": 198,
+      "weightKg": 91.0,
+      "gp": 81,
+      "mpg": 41.3,
+      "pts": 25.6,
+      "reb": 5.6,
+      "ast": 3.5,
+      "stl": 2.1,
+      "blk": 0.8,
+      "tov": 2.5,
+      "ts": 0.573271228950197,
+      "tpPct": 0.38095238095238093,
+      "tpShrunk": 0.3645161290322581,
+      "astRatio": 0.12355266873764471,
+      "astTo": 1.4,
+      "per": 21.7,
+      "oreb36": 1.3946731234866832,
+      "dreb36": 3.4866828087167074,
+      "per36": {
+        "reb": 4.88135593220339,
+        "blk": 0.6973365617433416,
+        "stl": 1.8305084745762714,
+        "tpa": 1.8305084745762714,
+        "load": 21.641840193704606
+      },
+      "seasons": [
+        {
+          "season": "1991-92",
+          "gp": 81,
+          "mpg": 41.3,
+          "pts": 25.6,
+          "reb": 5.6,
+          "ast": 3.5,
+          "stl": 2.1,
+          "blk": 0.8,
+          "tov": 2.5,
+          "per": 21.7,
+          "oreb": 1.6,
+          "dreb": 4.0,
+          "points": 2074,
+          "fga": 1588,
+          "fta": 502,
+          "tpa": 170,
+          "tpm": 65
+        }
+      ],
+      "weights": [
+        {
+          "season": "1991-92",
+          "weight": 1
+        }
+      ]
     },
     {
       "id": 2779,
@@ -4917,6 +4916,65 @@
       "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2004/types/2/athletes/261/statistics"
     },
     {
+      "id": 77548,
+      "name": "Kevin McHale",
+      "nameZh": "凯文·麦克海尔",
+      "team": "BOS",
+      "position": "F",
+      "heightCm": 208,
+      "weightKg": 95.3,
+      "gp": 77,
+      "mpg": 39.7,
+      "pts": 26.1,
+      "reb": 9.9,
+      "ast": 2.6,
+      "stl": 0.5,
+      "blk": 2.2,
+      "tov": 2.6,
+      "ts": 0.6513276103014574,
+      "tpPct": 0.0,
+      "tpShrunk": 0.3142857142857143,
+      "astRatio": 0.10302742114439688,
+      "astTo": 1.0,
+      "per": 24.0,
+      "oreb36": 2.9017632241813605,
+      "dreb36": 6.075566750629723,
+      "per36": {
+        "reb": 8.977329974811083,
+        "blk": 1.9949622166246852,
+        "stl": 0.4534005037783375,
+        "tpa": 0.04534005037783376,
+        "load": 20.526347607052898
+      },
+      "seasons": [
+        {
+          "season": "1986-87",
+          "gp": 77,
+          "mpg": 39.7,
+          "pts": 26.1,
+          "reb": 9.9,
+          "ast": 2.6,
+          "stl": 0.5,
+          "blk": 2.2,
+          "tov": 2.6,
+          "per": 24.0,
+          "oreb": 3.2,
+          "dreb": 6.7,
+          "points": 2010,
+          "fga": 1309,
+          "fta": 531,
+          "tpa": 4,
+          "tpm": 0
+        }
+      ],
+      "weights": [
+        {
+          "season": "1986-87",
+          "weight": 1
+        }
+      ]
+    },
+    {
       "id": 6475,
       "name": "Klay Thompson",
       "nameZh": "克莱·汤普森",
@@ -6631,6 +6689,65 @@
       "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2004/types/2/athletes/813/statistics"
     },
     {
+      "id": 305,
+      "name": "Penny Hardaway",
+      "nameZh": "便士·哈达威",
+      "team": "ORL",
+      "position": "G",
+      "heightCm": 201,
+      "weightKg": 88.5,
+      "gp": 82,
+      "mpg": 36.8,
+      "pts": 21.7,
+      "reb": 4.3,
+      "ast": 7.1,
+      "stl": 2.0,
+      "blk": 0.5,
+      "tov": 2.4,
+      "ts": 0.6143827859569648,
+      "tpPct": 0.3235294117647059,
+      "tpShrunk": 0.325,
+      "astRatio": 0.2614138438880707,
+      "astTo": 2.9583333333333335,
+      "per": 24.6,
+      "oreb36": 1.5652173913043481,
+      "dreb36": 2.6413043478260874,
+      "per36": {
+        "reb": 4.2065217391304355,
+        "blk": 0.48913043478260876,
+        "stl": 1.956521739130435,
+        "tpa": 3.3260869565217397,
+        "load": 19.62391304347826
+      },
+      "seasons": [
+        {
+          "season": "1995-96",
+          "gp": 82,
+          "mpg": 36.8,
+          "pts": 21.7,
+          "reb": 4.3,
+          "ast": 7.1,
+          "stl": 2.0,
+          "blk": 0.5,
+          "tov": 2.4,
+          "per": 24.6,
+          "oreb": 1.6,
+          "dreb": 2.7,
+          "points": 1779,
+          "fga": 1214,
+          "fta": 533,
+          "tpa": 279,
+          "tpm": 90
+        }
+      ],
+      "weights": [
+        {
+          "season": "1995-96",
+          "weight": 1
+        }
+      ]
+    },
+    {
       "id": 3026,
       "name": "Rajon Rondo",
       "nameZh": "拉简·朗多",
@@ -6690,66 +6807,6 @@
       "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2010/types/2/athletes/3026/statistics"
     },
     {
-      "id": 883,
-      "name": "Rasheed Wallace",
-      "nameZh": "拉希德·华莱士",
-      "team": "POR",
-      "position": "F",
-      "heightCm": 211,
-      "weightKg": 104.3,
-      "gp": 77.0,
-      "mpg": 38.18181818181818,
-      "pts": 19.181818181818183,
-      "reb": 7.818181818181818,
-      "ast": 2.7532467532467533,
-      "stl": 1.1688311688311688,
-      "blk": 1.7532467532467533,
-      "tov": 2.051948051948052,
-      "ts": 0.5599787685774947,
-      "tpPct": 0.32098765432098764,
-      "tpShrunk": 0.321978021978022,
-      "astRatio": 0.12553,
-      "astTo": 1.3417721518987342,
-      "per": 20.9,
-      "nbaRating": null,
-      "oreb36": 1.8,
-      "dreb36": 5.571428571428571,
-      "per36": {
-        "reb": 7.371428571428571,
-        "blk": 1.653061224489796,
-        "stl": 1.1020408163265305,
-        "tpa": 1.9836734693877551,
-        "load": 18.08326530612245
-      },
-      "seasons": [
-        {
-          "season": "2000-01",
-          "gp": 77.0,
-          "mpg": 38.18181818181818,
-          "pts": 19.181818181818183,
-          "reb": 7.818181818181818,
-          "ast": 2.7532467532467533,
-          "stl": 1.1688311688311688,
-          "blk": 1.7532467532467533,
-          "tov": 2.051948051948052,
-          "per": 20.9,
-          "points": 1477.0,
-          "fga": 1178.0,
-          "fta": 320.0,
-          "tpa": 162.0,
-          "tpm": 52.0
-        }
-      ],
-      "weights": [
-        {
-          "season": 2001,
-          "weight": 1
-        }
-      ],
-      "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2001/types/2/athletes/883/statistics",
-      "perSource": "https://github.com/peasant98/TheNBACSV"
-    },
-    {
       "id": 9,
       "name": "Ray Allen",
       "nameZh": "雷·阿伦",
@@ -6807,66 +6864,6 @@
         }
       ],
       "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2006/types/2/athletes/9/statistics"
-    },
-    {
-      "id": 552,
-      "name": "Reggie Miller",
-      "nameZh": "雷吉·米勒",
-      "team": "IND",
-      "position": "G",
-      "heightCm": 201,
-      "weightKg": 88.5,
-      "gp": 82.0,
-      "mpg": 38.926829268292686,
-      "pts": 24.585365853658537,
-      "reb": 3.597560975609756,
-      "ast": 3.792682926829268,
-      "stl": 1.3414634146341464,
-      "blk": 0.21951219512195122,
-      "tov": 2.707317073170732,
-      "ts": 0.6449631449631449,
-      "tpPct": 0.4143646408839779,
-      "tpShrunk": 0.4099476439790576,
-      "astRatio": 0.14839,
-      "astTo": 1.4009009009009008,
-      "per": 20.8,
-      "nbaRating": null,
-      "oreb36": 1.0714285714285714,
-      "dreb36": 2.255639097744361,
-      "per36": {
-        "reb": 3.327067669172932,
-        "blk": 0.20300751879699247,
-        "stl": 1.2406015037593985,
-        "tpa": 4.082706766917293,
-        "load": 20.130225563909775
-      },
-      "seasons": [
-        {
-          "season": "1989-90",
-          "gp": 82.0,
-          "mpg": 38.926829268292686,
-          "pts": 24.585365853658537,
-          "reb": 3.597560975609756,
-          "ast": 3.792682926829268,
-          "stl": 1.3414634146341464,
-          "blk": 0.21951219512195122,
-          "tov": 2.707317073170732,
-          "per": 20.8,
-          "points": 2016.0,
-          "fga": 1287.0,
-          "fta": 627.0,
-          "tpa": 362.0,
-          "tpm": 150.0
-        }
-      ],
-      "weights": [
-        {
-          "season": 1990,
-          "weight": 1
-        }
-      ],
-      "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/1990/types/2/athletes/552/statistics",
-      "perSource": "https://github.com/peasant98/TheNBACSV"
     },
     {
       "id": 25,

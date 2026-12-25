@@ -14,6 +14,7 @@ import trackingRaw from '../data/tracking-2024-26.json';
 import hustleRaw from '../data/hustle-2024-26.json';
 import externalRaw from '../data/external-tracking-2024-26.json';
 import mixedRaw from '../data/nba-players-mixed.json';
+import ratings2kRaw from '../data/ratings-2k26.json';
 import { makeEngine } from '../../shared/core/synergy.mjs';
 import { makeMixedEngine } from '../../shared/core/mixed-engine.mjs';
 import { runRefereeReview } from '../../shared/core/local-review.mjs';
@@ -33,12 +34,15 @@ interface PoolBundle {
 const trackingMap = (trackingRaw as any).players || {};
 const hustleMap = (hustleRaw as any).players || {};
 const externalMap = (externalRaw as any).players || {};
+const ratings2kCurrent = (ratings2kRaw as any).current || {};
+const ratings2kMixed = (ratings2kRaw as any).mixed || {};
 
 const mergedCurrentRaw = ((currentRaw as any).players || []).map((p: any) => ({
   ...p,
   ...trackingMap[String(p.id)],
   ...hustleMap[String(p.id)],
   ...externalMap[String(p.id)],
+  ratings2k: ratings2kCurrent[String(p.id)] ?? null,
 }));
 
 const currentEngine = makeEngine(mergedCurrentRaw);
@@ -47,7 +51,10 @@ const currentPlayers = mergedCurrentRaw.map((p: any) => {
   return { ...p, value: currentEngine.measure(p).value, ovr: profile.ovr, profile };
 });
 
-const rawMixedPlayers = (mixedRaw as any).players || [];
+const rawMixedPlayers = ((mixedRaw as any).players || []).map((p: any) => ({
+  ...p,
+  ratings2k: ratings2kMixed[String(p.id)] ?? null,
+}));
 const mixedEngine = makeMixedEngine(rawMixedPlayers);
 const mixedPlayers = rawMixedPlayers.map((p: any) => {
   const profile = buildPlayerProfile(p, { isMixed: true });

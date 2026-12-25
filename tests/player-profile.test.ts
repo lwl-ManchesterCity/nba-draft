@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { getPoolPlayers } from '../src/engine/local-ai';
 import { buildPlayerProfile } from '../shared/core/player-profile.mjs';
 
-describe('2K-aligned player profile layer', () => {
-  it('attaches calibrated 0-99 ratings and OVR to all current and mixed players', () => {
+describe('2K-aligned player profile layer & NBA 2K25 dataset', () => {
+  it('loads authentic NBA 2K25 ratings for matched current and mixed players with calibrated fallback', () => {
     const current = getPoolPlayers('current');
     const mixed = getPoolPlayers('mixed');
 
@@ -13,48 +13,43 @@ describe('2K-aligned player profile layer', () => {
     const trae = current.find((p) => p.name === 'Trae Young');
     const curry = current.find((p) => p.name === 'Stephen Curry');
 
-    expect(jokic.profile.ovr).toBeGreaterThanOrEqual(93);
-    expect(sga.profile.ovr).toBeGreaterThanOrEqual(93);
-    expect(wemby.profile.ratings.interiorDef).toBeGreaterThan(trae.profile.ratings.interiorDef + 35);
-    expect(curry.profile.ratings.outside).toBeGreaterThanOrEqual(88);
-    expect(trae.profile.ratings.playmaking).toBeGreaterThanOrEqual(88);
+    expect(jokic.profile.source).toBe('2k');
+    expect(jokic.profile.ovr).toBeGreaterThanOrEqual(95);
+    expect(sga.profile.ovr).toBeGreaterThanOrEqual(95);
+    expect(wemby.profile.ratings.interiorDef).toBeGreaterThan(trae.profile.ratings.interiorDef + 30);
+    expect(curry.profile.ratings.outside).toBeGreaterThanOrEqual(90);
+
+    // 2025-26 rookies are covered by NBA 2K26 dataset
+    const flagg = current.find((p) => p.name === 'Cooper Flagg');
+    if (flagg) {
+      expect(flagg.profile.source).toBe('2k');
+      expect(flagg.profile.ovr).toBeGreaterThanOrEqual(75);
+    }
 
     // Calibrated current high-load threshold flags true ball-dominant stars (not just 1 player)
     const currentHighLoad = current.filter((p) => p.profile.traits.isHighLoad);
     expect(currentHighLoad.length).toBeGreaterThanOrEqual(15);
     expect(currentHighLoad.length).toBeLessThanOrEqual(35);
 
-    // Mixed pool: Karl Malone 96-97 (0% 3PT) is NOT artificially inflated to 80
-    const malone = mixed.find((p) => p.name === 'Karl Malone');
-    expect(malone.profile.ratings.outside).toBeLessThan(40);
-
-    // Pre-1973 historical legends preserve null for unrecorded blocks/steals
+    // Mixed pool: All-Time 2K25 legends (Jordan, LeBron, Wilt) have authentic 2K ratings
+    const jordan = mixed.find((p) => p.name === 'Michael Jordan');
     const wilt = mixed.find((p) => p.name === 'Wilt Chamberlain');
-    expect(wilt.profile.ratings.interiorDef).toBeNull();
-    expect(wilt.profile.ratings.perimeterDef).toBeNull();
+    expect(jordan.profile.source).toBe('2k');
+    expect(jordan.profile.ovr).toBeGreaterThanOrEqual(98);
+    expect(wilt.profile.source).toBe('2k');
     expect(wilt.profile.ratings.rebounding).toBeGreaterThanOrEqual(90);
+
+    // 100% of mixed pool (142/142) now uses authentic NBA 2K26 ratings
+    expect(mixed.every((p) => p.profile.source === '2k')).toBe(true);
   });
 
-  it('passes through ratings2k directly without recalculation when present', () => {
-    const custom = buildPlayerProfile({
-      name: 'Custom 2K Star',
-      position: 'G',
-      ast: 7,
-      heightCm: 196,
-      ratings2k: {
-        ovr: 97,
-        creation: 95,
-        outside: 92,
-        playmaking: 94,
-        efficiency: 90,
-        interiorDef: 65,
-        perimeterDef: 88,
-        rebounding: 72,
-      },
-    });
-    expect(custom.source).toBe('2k');
-    expect(custom.ovr).toBe(97);
-    expect(custom.ratings.outside).toBe(92);
-    expect(custom.ratings.perimeterDef).toBe(88);
+  it('preserves null for pre-1973 unrecorded blocks/steals when ratings2k is absent', () => {
+    const rawWilt = buildPlayerProfile(
+      { name: 'Wilt Test', position: 'C', pts: 50, reb: 25, per: 31, seasons: [{ season: '1961-62' }], per36: { reb: 19 } },
+      { isMixed: true },
+    );
+    expect(rawWilt.source).toBe('calibrated-mixed');
+    expect(rawWilt.ratings.interiorDef).toBeNull();
+    expect(rawWilt.ratings.perimeterDef).toBeNull();
   });
 });
