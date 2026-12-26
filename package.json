@@ -1,12 +1,13 @@
 {
   "name": "nba-draft",
-  "version": "4.2.0",
+  "version": "5.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "preview": "vite preview --host 127.0.0.1 --port 5188",
     "build": "vue-tsc -b && vite build",
     "test": "vitest run",
+    "arena": "npx tsx scripts/arena-match.mjs",
     "players:fetch": "node scripts/fetch-players.mjs",
     "test:ui": "node scripts/smoke.mjs"
   },

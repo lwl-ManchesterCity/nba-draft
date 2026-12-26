@@ -2894,6 +2894,123 @@ header.app-header .restart-btn:hover {
   }
 }
 
+/* v5.0 Multi-Coach Selector & AI Arena Spectator UI */
+.cover-a .mode-options.mode-options-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cover-a .mode-options-3 .choice-card {
+  padding: 9px 10px;
+  gap: 8px;
+}
+.cover-a .mode-options-3 .choice-icon {
+  width: 28px;
+  height: 28px;
+  font-size: 11px;
+}
+.cover-a .mode-options-3 .choice-copy strong {
+  font-size: 12.5px;
+}
+.cover-a .mode-options-3 .choice-copy small {
+  font-size: 10.5px;
+}
+.coach-picker-row {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.arena-pickers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr);
+  align-items: end;
+  gap: 8px;
+}
+.coach-select-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.coach-select-box span {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--t-ink-muted);
+}
+.coach-select-box.home-box span { color: var(--t-accent); }
+.coach-select-box.away-box span { color: var(--t-away); }
+.coach-select-box select {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--t-border-strong);
+  background: var(--t-surface);
+  color: var(--t-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.swap-coaches-btn {
+  height: 36px;
+  width: 34px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid var(--t-border-strong);
+  background: var(--t-surface-muted);
+  color: var(--t-ink);
+  font-size: 14px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.swap-coaches-btn:hover {
+  border-color: var(--t-accent);
+  color: var(--t-accent);
+}
+.coach-tagline {
+  display: block;
+  font-size: 11px;
+  color: var(--t-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.coach-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  vertical-align: middle;
+  background: var(--d-home-soft);
+  color: var(--d-home);
+  max-width: 112px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.roster.team-away .coach-pill {
+  background: var(--d-away-soft);
+  color: var(--d-away);
+}
+.arena-fast-btn {
+  border-color: var(--d-home-border) !important;
+  color: var(--d-home) !important;
+}
+@media (max-width: 640px) {
+  .cover-a .mode-options.mode-options-3 {
+    grid-template-columns: 1fr;
+  }
+  .arena-pickers {
+    grid-template-columns: 1fr;
+  }
+  .swap-coaches-btn {
+    width: 100%;
+    height: 30px;
+  }
+}
+
 
 
 

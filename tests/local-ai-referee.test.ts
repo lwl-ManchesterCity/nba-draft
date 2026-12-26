@@ -2,23 +2,29 @@ import { describe, it, expect } from 'vitest';
 import { getPoolPlayers, listCoaches, runLocalCoachTurn, runLocalReview } from '../src/engine/local-ai';
 
 describe('pure-frontend coach protocol and referee engine', () => {
-  it('registers builtin NBA coach and produces valid pick & ban decisions in both modes', () => {
+  it('registers builtin, GPT-6, and Gemini Neon coaches and produces valid pick & ban decisions in both modes', () => {
     const coaches = listCoaches();
     expect(coaches.some((c) => c.id === 'builtin')).toBe(true);
+    expect(coaches.some((c) => c.id === 'gpt-6')).toBe(true);
+    expect(coaches.some((c) => c.id === 'gemini-neon')).toBe(true);
 
-    for (const mode of ['current', 'mixed'] as const) {
-      const players = getPoolPlayers(mode);
-      const avail = players.slice(0, 30).map((p) => p.id);
+    for (const coachId of ['builtin', 'gpt-6', 'gemini-neon']) {
+      for (const mode of ['current', 'mixed'] as const) {
+        const players = getPoolPlayers(mode);
+        const avail = players.slice(0, 30).map((p) => p.id);
 
-      const ban = runLocalCoachTurn({ mode, kind: 'ban', side: 'blue', home: [], away: [avail[0]], available: avail.slice(1), turn: 10 });
-      expect(ban).not.toBeNull();
-      expect(avail.slice(1)).toContain(ban!.playerId);
-      expect(ban!.reason.length).toBeGreaterThan(0);
+        const ban = runLocalCoachTurn({ mode, kind: 'ban', side: 'blue', home: [], away: [avail[0]], available: avail.slice(1), turn: 10 }, coachId);
+        expect(ban).not.toBeNull();
+        expect(ban!.legal).toBe(true);
+        expect(avail.slice(1)).toContain(ban!.playerId);
+        expect(ban!.reason.length).toBeGreaterThan(0);
 
-      const pick = runLocalCoachTurn({ mode, kind: 'pick', side: 'red', home: [avail[0]], away: [], available: avail.slice(1), turn: 1 });
-      expect(pick).not.toBeNull();
-      expect(avail.slice(1)).toContain(pick!.playerId);
-      expect(pick!.shortlist.length).toBeGreaterThan(0);
+        const pick = runLocalCoachTurn({ mode, kind: 'pick', side: 'red', home: [avail[0]], away: [], available: avail.slice(1), turn: 1 }, coachId);
+        expect(pick).not.toBeNull();
+        expect(pick!.legal).toBe(true);
+        expect(avail.slice(1)).toContain(pick!.playerId);
+        expect(pick!.shortlist.length).toBeGreaterThan(0);
+      }
     }
   });
 

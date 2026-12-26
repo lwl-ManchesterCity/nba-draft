@@ -12,10 +12,10 @@
   - **混合模式（142 人）**：汇集经核查的历史传奇与现役巅峰代表赛季，跨时代按赛季联盟效率与篮板机会校准，同一球员按身份去重。
 - **完整选秀与 BP 规则**：支持 **10 手普通蛇形选秀** 与 **20 手两轮 BP 禁选**（双方各禁 5 人、各选 5 人），支持双人对战与挑战内置 AI 教练，内置撤销、拖拽排阵（PG / SG / SF / PF / C）与移动端上下移调整。
 - **双主题赛事直播台 UI**：默认 **浅色系（Courtside Paper）**，顶栏支持一键切换 **深色系（Arena Night）** 并记住偏好；选秀大厅提供顶部赛事控制条、一键位置与特性筛选、球探详情卡（含阵容适配推演）、两侧实时阵容体检及键盘快捷键（`/` 搜索、`⌘/Ctrl+Z` 撤销、`Esc` 清空）。
-- **2K 风格统一画像 + 标准教练协议 + 四维裁判引擎**：
-  - 所有球员统一映射为 `OVR`（68–99）与七维 25–99 能力画像，并预留 `ratings2k` 纯 2K 数据直读通道。
-  - AI 教练遵循 `shared/coach-protocol.mjs` 标准插件协议（内置 0 号 NBA 基准教练），便于后续扩展多模型教练与天梯赛。
-  - 赛后复盘由唯一四维纯算法裁判引擎毫秒级生成，输出 **四维胜率归因、统一八维雷达、阵容化学反应对比、策略/数据证据与 PG–C 五位逐位对位**，并支持一键导出赛事海报分享卡。
+- **2K 风格统一画像 + 多模型 AI 教练竞技场 + 四维裁判引擎**：
+  - 所有球员统一映射为 `OVR`（66–99）与七维 0–99 能力画像，混合池 100% 直读 NBA 2K26 数据，现役池含 388 位 NBA 2K26 球员 + 14 位 OLS 同量纲校准的 2026 届新秀。
+  - 建立标准教练出题规范（[coaches/COACH_SPEC.md](coaches/COACH_SPEC.md)）与插件注册表（[coaches/registry.mjs](coaches/registry.mjs)），已正式接入 **GPT-6 战术教练**、**Gemini Neon 战术教练** 与 **0 号 NBA 基准教练**；支持前端「挑战 AI 选教练」「AI 观战实时对决（暂停/瞬间推演）」与命令行 `npm run arena` 自动循环天梯赛。
+  - 赛后复盘由经三轮独立审计封板的 v4.2 四维纯算法裁判引擎毫秒级生成，输出 **四维胜率归因、统一八维雷达、阵容化学反应对比、策略/数据证据与 PG–C 五位逐位对位**，并支持一键导出赛事海报分享卡。
 
 ---
 
@@ -38,6 +38,7 @@ npm run dev
 | `npm run build` | TypeScript 类型检查 + Vite 生产打包到 `dist/` |
 | `npm run preview` | 本地预览 `dist/` 生产构建（5188 端口） |
 | `npm test` | 运行全套 Vitest 单元测试与 13 项黄金裁判基准回归测试（13 文件 / 43 项） |
+| `npm run arena` | 运行多模型 AI 教练双边循环天梯赛（支持 `--mode` / `--format` / `--coaches` / `--verbose`） |
 | `npm run test:ui` | 运行现役模式 Playwright 端到端冒烟测试（需先启动服务并安装 Chrome） |
 | `node scripts/bp-smoke.mjs` | 运行 BP 禁选模式端到端冒烟测试 |
 | `node scripts/mixed-smoke.mjs` | 运行混合模式与 390×844 窄屏移动端冒烟测试 |
@@ -51,7 +52,7 @@ npm run dev
 
 在首页统一配置面板依次选择：
 - **球员池**：现役模式（402 人）或混合模式（142 人），右侧封面球星与视觉色调会随模式动态切换。
-- **对战方式**：双人对战（同设备轮流操作）或挑战 AI；选择挑战 AI 时展开执方选择（主队先选 / 客队后选）。
+- **对战方式**：支持 **双人对战**（同设备轮流操作）、**挑战 AI**（自由选择执方与对手 AI 教练）以及 **AI 观战**（任选主队教练 vs 客队教练实时观看双模型 BP 博弈，支持暂停/继续与一键瞬间推演）。
 - **选秀规则**：按需开启「BP 禁选模式」。
 
 ### 2. 选秀与 BP 顺位
@@ -89,9 +90,9 @@ npm run dev
 1. **2K 风格统一能力画像层（[shared/core/player-profile.mjs](shared/core/player-profile.mjs)）**
    - 将所有球员标准化为 `ovr`（68–99）与七维核心能力（`creation / outside / playmaking / efficiency / interiorDef / perimeterDef / rebounding`）及校准角色标签。
    - 预留 `ratings2k` 直读通道：未来导入外部 NBA 2K 属性表时可直接透传，下游裁判与 UI 无需改动。
-2. **标准 AI 教练插件协议（[shared/coach-protocol.mjs](shared/coach-protocol.mjs) & [coaches/](coaches/)）**
-   - 所有教练统一实现 `decide(draftState)` 接口，通过 [coaches/registry.mjs](coaches/registry.mjs) 注册调度。
-   - 内置 **0 号 NBA 基准教练**（[coaches/builtin/coach.js](coaches/builtin/coach.js)）统一接管 Pick（个人价值 + 五位置补空 + 短板补强 + 球权/空间控制 + 对手核心反制）与 Ban（一轮封锁稀缺核心、二轮定向卡对手位置与能力空缺）。
+2. **标准 AI 教练插件协议与竞技场（[coaches/COACH_SPEC.md](coaches/COACH_SPEC.md) & [coaches/](coaches/)）**
+   - 所有参赛教练遵循零外部依赖、纯同步、不可变快照的统一 `createCoach(context)` 接口，通过 [coaches/registry.mjs](coaches/registry.mjs) 注册调度，由 [scripts/arena-match.mjs](scripts/arena-match.mjs) 统一跑分排梯。
+   - 当前已接入 **GPT-6 战术教练**（[coaches/gpt-6/coach.js](coaches/gpt-6/coach.js)）、**Gemini Neon 战术教练**（[coaches/gemini-neon/coach.js](coaches/gemini-neon/coach.js)）与 **0 号 NBA 基准教练**（[coaches/builtin/coach.js](coaches/builtin/coach.js)）。
 3. **四维纯算法裁判引擎（[shared/core/local-review.mjs](shared/core/local-review.mjs)）**
    - 采用经三轮独立审计封板、严格反对称的四维裁判公式：**个人战力与五位对位（30%）+ 团队七维攻防（30%）+ 连续平滑化学反应与适配（25%）+ 非线性攻防风格相克（15%）**，全程浮点运算经平滑 S 曲线映射为 `15%–85%` 胜率区间（同步输出 `rawNetEdge` 供竞技场天梯统计），并通过 [tests/referee-golden.test.ts](tests/referee-golden.test.ts) 的 13 项黄金对局与抗刷分回归测试校验。
 
@@ -110,6 +111,7 @@ npm run dev
 
 ## 版本更新记录
 
+- **v5.0 · 多模型 AI 教练竞技场**：新增标准教练出题规范（`coaches/COACH_SPEC.md`）、`npm run arena` 全赛制双边循环天梯跑分引擎、前端多教练选择器与「AI 观战」实时对决模式（含互换先手、暂停/继续与一键瞬间推演）；正式接入 **GPT-6 战术教练** 与 **Gemini Neon 战术教练**，在冻结的 v4.2 裁判基准下开启多模型 BP 博弈竞技。
 - **v4.2 · 裁判引擎正式封板、自动排阵与 2K26 全端对齐**：经三轮 30,000 场独立审计验收封板（9.1/10），正式冻结作为多模型 AI 教练竞技场统一裁判基准；消除化学反应重复计分与阈值悬崖（298,858 次单点扰动 0 次超 2% 跳变），升级非线性攻防相克交互、峰值主控加权、历史缺失持球负荷估算与新秀 OLS 同量纲连续校准；新增 2K26 主/副位置自动排阵与一键「✦ 排阵」；重做复盘中轴双向优势条与 2K26 七维五位对位，并实现裁判内部球员 Map 绝对私有隔离与 13 文件 / 43 项回归全绿。
 - **v4.1 · NBA 2K26 评分数据、2026 届新秀补充与 GitHub Pages 在线部署**：接入公开 NBA 2K26 现役、经典与 All-Time 历史评分快照（混合池 142/142 达成 **100% NBA 2K26 覆盖**，换入穆林、麦克海尔与便士哈达威；现役池精简为 388 位 2K26 球员 + 14 位 2026 届高光新秀共 402 人）；选秀卡片新增 `OVR` 徽标与 OVR 排序；配置 GitHub Actions 自动构建部署 GitHub Pages。
 - **v4.0 · 2K 风格统一画像与权威裁判引擎**：建立统一 0–99 能力画像层（预留纯 2K 数据直读通道），全面启用真实追踪数据并校准球权负荷门槛；复盘重构为单一真实口径，新增四维胜率归因条、阵容化学反应面板、对位 OVR 徽标及 6 组黄金裁判基准测试。

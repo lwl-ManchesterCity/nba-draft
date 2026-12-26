@@ -128,7 +128,7 @@ export function getPoolPlayers(mode: string = 'current'): any[] {
   return getInternalPool(mode).players;
 }
 
-export function listCoaches() {
+export function listCoaches(): { id: string; name: string; tagline: string }[] {
   return coachRegistry.list();
 }
 
@@ -159,6 +159,8 @@ export function runLocalCoachTurn(
     away: number[];
     available: number[];
     turn: number;
+    bans?: number[];
+    seed?: string;
   },
   coachId = 'builtin',
 ) {
@@ -173,12 +175,14 @@ export function runLocalCoachTurn(
     home: Object.freeze([...draftState.home]),
     away: Object.freeze([...draftState.away]),
     available: Object.freeze([...draftState.available]),
+    bans: Object.freeze([...(draftState.bans || [])]),
+    seed: draftState.seed || '',
     turn: draftState.turn,
     pool: isolatedPool,
   });
   const raw = coach.decide(isolatedState);
   const normalized = normalizeCoachDecision(raw, availableSet, pool.playerMap);
-  if (normalized) return normalized;
+  if (normalized) return { ...normalized, coachId: coach.id, coachName: coach.name, legal: true };
   const fallbackId = draftState.available[0];
   const fallback = pool.playerMap.get(fallbackId);
   return fallback
@@ -187,7 +191,11 @@ export function runLocalCoachTurn(
         playerName: fallback.name,
         reason: '按默认顺位兜底选择',
         engine: 'fallback',
+        style: null,
         shortlist: [],
+        coachId: coach.id,
+        coachName: coach.name,
+        legal: false,
       }
     : null;
 }

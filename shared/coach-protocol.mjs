@@ -34,11 +34,20 @@ export function normalizeCoachDecision(raw, availableSet, playerMap) {
           reason: String(c.reason || ''),
         }))
     : [];
+  const style =
+    raw?.style && typeof raw.style === 'object'
+      ? {
+          key: String(raw.style.key || 'custom'),
+          label: String(raw.style.label || ''),
+          summary: String(raw.style.summary || ''),
+        }
+      : null;
   return {
     playerId,
     playerName: raw?.playerName || player?.name || String(playerId),
     reason: String(raw?.reason || '').trim() || '结合当前阵容结构与位置优先级做出选择',
     engine: raw?.engine || 'algorithm',
+    style,
     shortlist,
   };
 }
